@@ -1,0 +1,608 @@
+<title>¿Qué Colores Te Comunican?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#2B1A22;
+    --ink-soft:#5B4550;
+    --paper:#F1E6D6;
+    --surface:#FFFDF9;
+    --surface-2:#FBF3E7;
+    --gold:#A9782F;
+    --wine:#8E3B46;
+    --sage:#5E6E45;
+    --line: rgba(43,26,34,0.16);
+    --shadow: rgba(43,26,34,0.12);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1E6D6;
+      --ink-soft:#C9B8A8;
+      --paper:#241722;
+      --surface:#2F1F2C;
+      --surface-2:#382533;
+      --gold:#D3A65A;
+      --wine:#D68A94;
+      --sage:#9CB07C;
+      --line: rgba(241,230,214,0.16);
+      --shadow: rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1E6D6;
+    --ink-soft:#C9B8A8;
+    --paper:#241722;
+    --surface:#2F1F2C;
+    --surface-2:#382533;
+    --gold:#D3A65A;
+    --wine:#D68A94;
+    --sage:#9CB07C;
+    --line: rgba(241,230,214,0.16);
+    --shadow: rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla', ui-sans-serif, system-ui, sans-serif;
+    padding-inline: max(16px, calc((100vw - 760px) / 2));
+    padding-block: 40px 64px;
+    transition: background .5s ease;
+  }
+  h1,h2,h3{ font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; }
+  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; }
+
+  .frame{ max-width:760px; margin:0 auto; }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:14px; letter-spacing:.02em; color:var(--wine);
+    display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .eyebrow .dot{ width:7px;height:7px;border-radius:50%; background:var(--gold); flex:none; }
+  .masthead{ margin-bottom:28px; }
+  .masthead h1{ font-size:clamp(28px,5vw,40px); font-weight:600; line-height:1.08; }
+  .masthead p{ margin:10px 0 0; color:var(--ink-soft); font-size:16px; max-width:52ch; line-height:1.55; }
+
+  /* ---------- live swatch strip ---------- */
+  .strip{
+    display:flex; height:64px; border-radius:14px; overflow:hidden;
+    border:1px solid var(--line); margin-bottom:28px;
+    box-shadow: 0 10px 24px -16px var(--shadow);
+  }
+  .strip span{ flex:1; transition: background 1.1s cubic-bezier(.22,1,.36,1); }
+
+  /* ---------- progress ---------- */
+  .progress{ display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  .progress .count{ font-size:12px; color:var(--ink-soft); letter-spacing:.06em; white-space:nowrap; }
+  .pips{ display:flex; gap:6px; flex:1; }
+  .pip{ height:4px; flex:1; border-radius:2px; background:var(--line); overflow:hidden; }
+  .pip i{ display:block; height:100%; width:0%; background:var(--gold); transition:width .5s ease; }
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:20px;
+    padding:32px; box-shadow: 0 20px 40px -28px var(--shadow);
+  }
+  .qtitle{ font-size:clamp(21px,3.4vw,26px); font-weight:600; margin-bottom:6px; }
+  .qhint{ color:var(--ink-soft); font-size:14px; margin:0 0 22px; }
+
+  .options{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .options.single{ grid-template-columns:1fr; }
+  .opt{
+    text-align:left; cursor:pointer; border-radius:14px; border:1px solid var(--line);
+    background:var(--surface-2); padding:14px 16px; font:inherit; color:var(--ink);
+    display:flex; align-items:center; gap:12px; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .opt:hover{ border-color:var(--gold); transform:translateY(-2px); box-shadow:0 10px 20px -16px var(--shadow); }
+  .opt:focus-visible{ outline:2px solid var(--wine); outline-offset:2px; }
+  .opt.picked{ border-color:var(--wine); background: color-mix(in srgb, var(--wine) 10%, var(--surface-2)); }
+  .opt.subtle{ grid-column:1 / -1; background:transparent; border-style:dashed; opacity:.72; padding:10px 14px; justify-content:center; }
+  .opt.subtle .label{ font-weight:400; font-size:13px; }
+  .opt.subtle:hover{ opacity:1; }
+  .opt.subtle.picked{ opacity:1; border-style:solid; }
+  .opt .swatch{ width:30px;height:30px;border-radius:9px; flex:none; border:1px solid var(--line); }
+  .opt .optimg{ width:44px; height:56px; object-fit:cover; border-radius:8px; flex:none; border:1px solid var(--line); }
+  .seasonhero{ width:100%; max-width:320px; border-radius:16px; border:1px solid var(--line); display:block; margin:20px auto 0; box-shadow:0 16px 30px -22px var(--shadow); }
+  .lookimg{ display:block; width:100%; aspect-ratio:2 / 3; object-fit:contain; border-radius:12px; border:1px solid var(--line); margin-bottom:12px; }
+  .opt .label{ font-size:15px; line-height:1.3; font-weight:500; }
+  .opt .sub{ display:block; font-size:12px; color:var(--ink-soft); font-weight:400; margin-top:2px; }
+
+  .navrow{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; gap:12px; }
+  .btn{
+    font:inherit; font-weight:600; font-size:15px; border-radius:999px; cursor:pointer;
+    padding:12px 22px; border:1px solid transparent; transition: transform .15s ease, background .2s ease;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn.primary{ background:var(--wine); color:#fff; }
+  .btn.primary:disabled{ opacity:.4; cursor:not-allowed; }
+  .btn.ghost{ background:transparent; color:var(--ink-soft); border-color:var(--line); }
+  .btn.gold{ background:var(--gold); color:#241722; }
+
+  /* ---------- intro ---------- */
+  body:has(.intro-layout){ padding-inline:max(16px, calc((100vw - 1120px) / 2)); }
+  .frame:has(.intro-layout){ max-width:1120px; }
+  .intro-layout{ display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:40px; align-items:center; }
+  .intro-copy{ min-width:0; }
+  .intro-photo{ display:block; width:100%; height:100%; min-height:560px; max-height:720px; object-fit:cover; border-radius:8px; }
+  @media(max-width:820px){
+    .intro-layout{ grid-template-columns:minmax(0, 1fr); gap:28px; }
+    .intro-photo{ order:-1; height:380px; min-height:0; max-height:none; object-position:center 32%; }
+  }
+  .intro-swatches{ display:flex; gap:8px; margin:26px 0 30px; flex-wrap:wrap; }
+  .intro-swatches div{ width:38px; height:38px; border-radius:10px; border:1px solid var(--line); }
+  .facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+  .facts .f{ border-top:1px solid var(--line); padding-top:10px; }
+  .facts .f b{ display:block; font-family:'Fraunces',serif; font-size:22px; font-weight:600; }
+  .facts .f span{ font-size:12.5px; color:var(--ink-soft); }
+
+  /* ---------- result ---------- */
+  .tag{
+    position:relative; background:var(--surface); border:1px solid var(--line); border-radius:22px;
+    padding:40px 32px 32px; box-shadow:0 24px 48px -30px var(--shadow); overflow:hidden;
+  }
+  .tag::before{
+    content:""; position:absolute; top:18px; left:50%; transform:translateX(-50%);
+    width:16px; height:16px; border-radius:50%; background:var(--paper); border:1px solid var(--line);
+  }
+  .tag .kicker{ text-align:center; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.12em; color:var(--ink-soft); text-transform:uppercase; margin-bottom:6px;}
+  .tag h2{ text-align:center; font-size:clamp(30px,6vw,42px); font-weight:700; color:var(--wine); }
+  .tag .desc{ text-align:center; color:var(--ink-soft); max-width:46ch; margin:10px auto 0; font-size:15.5px; line-height:1.55; }
+
+  .chips{ display:flex; gap:14px; justify-content:center; margin:28px 0 6px; flex-wrap:wrap; }
+  .chip{ text-align:center; width:92px; }
+  .chip .sw{ width:92px; height:92px; border-radius:16px; border:1px solid var(--line); margin-bottom:8px; box-shadow:0 10px 18px -14px var(--shadow);}
+  .chip .hex{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); }
+  .chip .nm{ font-size:12.5px; font-weight:600; }
+  .chip.starred .sw{ outline:2px solid var(--gold); outline-offset:2px; }
+  .chip.accent .sw{ outline:2px dashed var(--wine); outline-offset:2px; }
+  .chip .star{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .chip.accent .star{ color:var(--wine); }
+  .block.astral{ background: color-mix(in srgb, var(--wine) 7%, var(--surface-2)); border-color: color-mix(in srgb, var(--wine) 30%, var(--line)); }
+  .astral-meta{ margin:0 0 10px; font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+
+  .avoid{ display:flex; align-items:center; gap:10px; justify-content:center; margin-top:18px; font-size:13.5px; color:var(--ink-soft); }
+  .avoid .sw{ width:20px;height:20px;border-radius:6px; border:1px solid var(--line); flex:none; }
+
+  .block{ background:var(--surface-2); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-top:18px; }
+  .block h3{ font-size:15px; margin-bottom:6px; }
+  .block p{ margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.55; }
+
+  .cta{ margin-top:26px; border-top:1px dashed var(--line); padding-top:22px; text-align:center; }
+  .cta p{ color:var(--ink-soft); font-size:14px; margin:0 0 14px; max-width:44ch; margin-inline:auto; }
+  .cta-row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+  .foot{ text-align:center; margin-top:26px; font-size:12.5px; color:var(--ink-soft); }
+  .foot a{ color:var(--wine); }
+
+  /* ---------- models / figures ---------- */
+  .models{ margin-top:24px; }
+  .models > h3{ text-align:center; font-size:15px; margin-bottom:4px; }
+  .models > .sub{ text-align:center; font-size:13px; color:var(--ink-soft); margin:0 0 16px; }
+  .figrow{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .figcard{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:16px;
+    padding:16px 14px 18px; text-align:center;
+  }
+  .figcard .figtag{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--wine); margin:10px 0 4px; }
+  .figcard .figtxt{ font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0 0 10px; }
+  .figlegend{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .figlegend span{ display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--ink-soft); }
+  .figlegend i{ width:10px;height:10px;border-radius:3px; display:inline-block; border:1px solid var(--line); }
+
+  [hidden]{ display:none !important; }
+
+  @media (max-width:480px){
+    .options{ grid-template-columns:1fr; }
+    .facts{ grid-template-columns:1fr 1fr; }
+    .chips{ gap:10px; }
+    .chip{ width:78px; } .chip .sw{ width:78px; height:78px; }
+    .figrow{ grid-template-columns:1fr; max-width:220px; margin-inline:auto; }
+  }
+</style>
+
+<div class="frame">
+  <div class="eyebrow"><span class="dot"></span> Colores que Comunican — Laboratorio de color</div>
+
+  <div id="stage"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------- data ----------------
+  var SKIN = [
+    {id:'marfil', label:'Marfil', sub:'piel clara, subtono rosado/frío', color:'#F3DCC9', undertone:-1, depth:0, img:'/quiz-assets/skin-marfil.jpg'},
+    {id:'dorado', label:'Dorado', sub:'piel clara a media, subtono cálido', color:'#E9C08B', undertone:1, depth:0.5, img:'/quiz-assets/skin-dorado.jpg'},
+    {id:'oliva', label:'Oliva', sub:'piel media, subtono neutro/verdoso', color:'#C9A876', undertone:0, depth:1, img:'/quiz-assets/skin-oliva.jpg'},
+    {id:'canela', label:'Canela', sub:'piel media a oscura, subtono cálido', color:'#B37E4E', undertone:1, depth:1.5, img:'/quiz-assets/skin-canela.jpg'},
+    {id:'caoba', label:'Caoba', sub:'piel oscura, subtono cálido rojizo', color:'#8A5330', undertone:1, depth:2, img:'/quiz-assets/skin-caoba.jpg'},
+    {id:'ebano', label:'Ébano', sub:'piel muy oscura, subtono neutro/frío', color:'#4A3226', undertone:-0.5, depth:2, img:'/quiz-assets/skin-ebano.jpg'}
+  ];
+  var EYES = [
+    {id:'cafe_oscuro', label:'Café oscuro', color:'#3B2417', undertone:0.5, contrast:1.5, img:'/quiz-assets/eyes-cafe_oscuro.jpg'},
+    {id:'cafe_claro', label:'Café claro / miel', color:'#8A5A2B', undertone:1, contrast:0.5, img:'/quiz-assets/eyes-cafe_claro.jpg'},
+    {id:'verde', label:'Verde', color:'#5B7A50', undertone:-0.3, contrast:1, img:'/quiz-assets/eyes-verde.jpg'},
+    {id:'gris_azul', label:'Gris / azul', color:'#7C93B3', undertone:-1, contrast:1, img:'/quiz-assets/eyes-gris_azul.jpg'}
+  ];
+  var HAIR = [
+    {id:'negro', label:'Negro', color:'#1C1512', contrast:2, depth:2, img:'/quiz-assets/hair-negro.jpg'},
+    {id:'castano_oscuro', label:'Castaño oscuro', color:'#3D2A1E', contrast:1.3, depth:1.5, img:'/quiz-assets/hair-castano_oscuro.jpg'},
+    {id:'castano_claro', label:'Castaño claro', color:'#7A5233', contrast:0.6, undertone:0.5, depth:0.8, img:'/quiz-assets/hair-castano_claro.jpg'},
+    {id:'rubio', label:'Rubio', color:'#D9B77C', contrast:0.4, undertone:0.5, depth:0.2, img:'/quiz-assets/hair-rubio.jpg'},
+    {id:'canoso', label:'Canoso / gris', color:'#B7AFA6', contrast:0.5, undertone:-0.5, depth:0.4, img:'/quiz-assets/hair-canoso.jpg'},
+    {id:'fantasia', label:'Con mechas / color fantasía', color:'#A65B72', contrast:1.8, undertone:0, depth:1, img:'/quiz-assets/hair-fantasia.jpg'}
+  ];
+  var BODY_F = [
+    {id:'reloj', label:'Reloj de arena', tip:'marca la cintura con prendas ceñidas o un cinturón: es tu mejor herramienta.', img:'/quiz-assets/body-reloj.jpg'},
+    {id:'triangulo', label:'Triángulo', tip:'equilibra con hombros más estructurados y escotes horizontales.', img:'/quiz-assets/body-triangulo.jpg'},
+    {id:'triangulo_inv', label:'Triángulo invertido', tip:'suaviza los hombros y da volumen abajo con faldas amplias o bota ancha.', img:'/quiz-assets/body-triangulo_inv.jpg'},
+    {id:'rectangulo', label:'Rectángulo', tip:'crea curvas con cinturones, capas y prendas con textura.', img:'/quiz-assets/body-rectangulo.jpg'},
+    {id:'ovalada', label:'Ovalada', tip:'prioriza líneas verticales y escotes en V para alargar la figura.', img:'/quiz-assets/body-ovalada.jpg'}
+  ];
+  var BODY_M = [
+    {id:'atletico', label:'Atlético', tip:'aprovecha cortes rectos que no compriman el torso.'},
+    {id:'rectangulo', label:'Rectángulo', tip:'suma estructura con capas y texturas en la parte superior.', img:'/quiz-assets/body-rectangulo.jpg'},
+    {id:'ovalada', label:'Ovalada', tip:'prioriza líneas verticales; evita prendas ajustadas en el centro.', img:'/quiz-assets/body-ovalada.jpg'},
+    {id:'trapecio', label:'Trapecio (hombros anchos)', tip:'equilibra con pantalones de corte recto, no skinny.'}
+  ];
+  var GOALS = [
+    {id:'profesional', label:'Verme profesional', cat:'autoridad', img:'/quiz-assets/goal-profesional.jpg'},
+    {id:'redes', label:'Resaltar en redes', cat:'modernidad', img:'/quiz-assets/goal-redes.jpg'},
+    {id:'diaadia', label:'Vestir mejor el día a día', cat:'acogimiento', img:'/quiz-assets/goal-diaadia.jpg'},
+    {id:'citas', label:'Citas y vida social', cat:'delicadeza', img:'/quiz-assets/goal-citas.jpg'}
+  ];
+  var AGES = ['18-24','25-34','35-44','45-54','55+'];
+
+  // ---------------- astrología del color ----------------
+  var ZODIAC = [
+    {id:'aries', label:'Aries', symbol:'♈', dates:'21 mar - 19 abr', element:'Fuego', planet:'Marte', colors:[{n:'Rojo escarlata', h:'#D6291E'},{n:'Naranja fuego', h:'#E4622C'}]},
+    {id:'tauro', label:'Tauro', symbol:'♉', dates:'20 abr - 20 may', element:'Tierra', planet:'Venus', colors:[{n:'Verde bosque', h:'#4C6B3F'},{n:'Rosa pastel', h:'#E7B7B0'}]},
+    {id:'geminis', label:'Géminis', symbol:'♊', dates:'21 may - 20 jun', element:'Aire', planet:'Mercurio', colors:[{n:'Amarillo mercurio', h:'#F2C94C'},{n:'Naranja claro', h:'#F0A868'}]},
+    {id:'cancer', label:'Cáncer', symbol:'♋', dates:'21 jun - 22 jul', element:'Agua', planet:'Luna', colors:[{n:'Blanco plateado', h:'#E9E6E0'},{n:'Azul pálido', h:'#B9CDE0'}]},
+    {id:'leo', label:'Leo', symbol:'♌', dates:'23 jul - 22 ago', element:'Fuego', planet:'Sol', colors:[{n:'Dorado solar', h:'#E0A733'},{n:'Naranja intenso', h:'#DD6B20'}]},
+    {id:'virgo', label:'Virgo', symbol:'♍', dates:'23 ago - 22 sep', element:'Tierra', planet:'Mercurio', colors:[{n:'Verde oliva', h:'#6B7A4F'},{n:'Beige tierra', h:'#C9B48C'}]},
+    {id:'libra', label:'Libra', symbol:'♎', dates:'23 sep - 22 oct', element:'Aire', planet:'Venus', colors:[{n:'Rosa empolvado', h:'#D9A0A6'},{n:'Azul cielo', h:'#9FC1D9'}]},
+    {id:'escorpio', label:'Escorpio', symbol:'♏', dates:'23 oct - 21 nov', element:'Agua', planet:'Plutón', colors:[{n:'Granate profundo', h:'#7A1F2B'},{n:'Negro absoluto', h:'#141414'}]},
+    {id:'sagitario', label:'Sagitario', symbol:'♐', dates:'22 nov - 21 dic', element:'Fuego', planet:'Júpiter', colors:[{n:'Púrpura real', h:'#6E3B8C'},{n:'Turquesa', h:'#2FB6A8'}]},
+    {id:'capricornio', label:'Capricornio', symbol:'♑', dates:'22 dic - 19 ene', element:'Tierra', planet:'Saturno', colors:[{n:'Marrón oscuro', h:'#4A3226'},{n:'Gris grafito', h:'#5B5B5B'}]},
+    {id:'acuario', label:'Acuario', symbol:'♒', dates:'20 ene - 18 feb', element:'Aire', planet:'Urano', colors:[{n:'Azul eléctrico', h:'#2A6FDB'},{n:'Turquesa brillante', h:'#28C7C0'}]},
+    {id:'piscis', label:'Piscis', symbol:'♓', dates:'19 feb - 20 mar', element:'Agua', planet:'Neptuno', colors:[{n:'Verde mar', h:'#4E9A8E'},{n:'Lavanda', h:'#B7A8D9'}]}
+  ];
+
+  // Tabla precalculada signo × temporada: [tipo, colorZodiacoNombre, colorTemporadaNombre, colorTemporadaHex]
+  var ASTRO_TABLE = {
+    aries:      { primavera:['refuerzo','Naranja fuego','Coral vívido','#FF7A5C'], verano:['refuerzo','Rojo escarlata','Rosa malva','#C48793'], otono:['refuerzo','Naranja fuego','Terracota','#B5651D'], invierno:['refuerzo','Rojo escarlata','Rojo verdadero','#C8102E'] },
+    tauro:      { primavera:['refuerzo','Rosa pastel','Coral vívido','#FF7A5C'], verano:['refuerzo','Rosa pastel','Rosa malva','#C48793'], otono:['refuerzo','Rosa pastel','Terracota','#B5651D'], invierno:['refuerzo','Rosa pastel','Rojo verdadero','#C8102E'] },
+    geminis:    { primavera:['refuerzo','Amarillo mercurio','Amarillo dorado','#F2B705'], verano:['acento','Amarillo mercurio','-','#F2C94C'], otono:['refuerzo','Naranja claro','Terracota','#B5651D'], invierno:['acento','Amarillo mercurio','-','#F2C94C'] },
+    cancer:     { primavera:['acento','Blanco plateado','-','#E9E6E0'], verano:['refuerzo','Azul pálido','Azul empolvado','#7C93B3'], otono:['acento','Blanco plateado','-','#E9E6E0'], invierno:['refuerzo','Azul pálido','Azul marino','#1B2A4A'] },
+    leo:        { primavera:['refuerzo','Dorado solar','Amarillo dorado','#F2B705'], verano:['acento','Dorado solar','-','#E0A733'], otono:['refuerzo','Dorado solar','Mostaza','#D4A020'], invierno:['refuerzo','Naranja intenso','Rojo verdadero','#C8102E'] },
+    virgo:      { primavera:['refuerzo','Beige tierra','Amarillo dorado','#F2B705'], verano:['acento','Verde oliva','-','#6B7A4F'], otono:['refuerzo','Verde oliva','Verde oliva','#6B7A4F'], invierno:['acento','Verde oliva','-','#6B7A4F'] },
+    libra:      { primavera:['refuerzo','Rosa empolvado','Coral vívido','#FF7A5C'], verano:['refuerzo','Rosa empolvado','Rosa malva','#C48793'], otono:['refuerzo','Rosa empolvado','Terracota','#B5651D'], invierno:['refuerzo','Rosa empolvado','Rojo verdadero','#C8102E'] },
+    escorpio:   { primavera:['refuerzo','Granate profundo','Coral vívido','#FF7A5C'], verano:['refuerzo','Granate profundo','Rosa malva','#C48793'], otono:['acento','Granate profundo','-','#7A1F2B'], invierno:['refuerzo','Granate profundo','Rojo verdadero','#C8102E'] },
+    sagitario:  { primavera:['refuerzo','Turquesa','Turquesa','#2FB6A8'], verano:['acento','Púrpura real','-','#6E3B8C'], otono:['acento','Púrpura real','-','#6E3B8C'], invierno:['acento','Púrpura real','-','#6E3B8C'] },
+    capricornio:{ primavera:['refuerzo','Marrón oscuro','Coral vívido','#FF7A5C'], verano:['refuerzo','Marrón oscuro','Rosa malva','#C48793'], otono:['refuerzo','Marrón oscuro','Terracota','#B5651D'], invierno:['refuerzo','Marrón oscuro','Rojo verdadero','#C8102E'] },
+    acuario:    { primavera:['refuerzo','Turquesa brillante','Turquesa','#2FB6A8'], verano:['refuerzo','Azul eléctrico','Azul empolvado','#7C93B3'], otono:['acento','Azul eléctrico','-','#2A6FDB'], invierno:['refuerzo','Azul eléctrico','Azul marino','#1B2A4A'] },
+    piscis:     { primavera:['refuerzo','Verde mar','Turquesa','#2FB6A8'], verano:['acento','Verde mar','-','#4E9A8E'], otono:['acento','Verde mar','-','#4E9A8E'], invierno:['acento','Verde mar','-','#4E9A8E'] }
+  };
+
+  // Tendencia Pantone por temporada personal × colección vigente (PV = mar-ago, OI = sep-feb)
+  var TREND_TABLE = {
+    primavera: { pv:[{n:'Muskmelon', h:'#F2A66B'},{n:'Acacia', h:'#D4C13C'}], oi:[{n:'Acacia', h:'#D4B13C'},{n:'Muted Clay', h:'#C9A89A'}] },
+    verano:    { pv:[{n:'Dusty Rose', h:'#D8A8A8'},{n:'Burnished Lilac', h:'#B7A3C4'}], oi:[{n:'Foxglove', h:'#C9A0C4'},{n:'All Aboard', h:'#3A6EA5'}] },
+    otono:     { pv:[{n:'Burnt Sienna', h:'#A0522D'},{n:'Angora', h:'#D9C7A8'}], oi:[{n:'Red Mahogany', h:'#6B2E2A'},{n:'Burnt Olive', h:'#4A4A2E'}] },
+    invierno:  { pv:[{n:'Rhodonite', h:'#1B2A4A'},{n:'Amaranth', h:'#7B3F61'}], oi:[{n:'Festival Fuchsia', h:'#C2185B'},{n:'Neptune Green', h:'#2E7D6E'}] }
+  };
+
+  function currentTrend(seasonKey){
+    var month = new Date().getMonth(); // 0=ene ... 11=dic
+    var isPV = month>=2 && month<=7;   // marzo a agosto
+    var label = isPV
+      ? 'Pantone Fashion Color Trend Report · Primavera/Verano 2026 (New York Fashion Week)'
+      : 'Pantone Fashion Color Trend Report · Otoño/Invierno 2026-2027 (New York Fashion Week)';
+    return { colors: TREND_TABLE[seasonKey][isPV?'pv':'oi'], label:label };
+  }
+
+  function zodiacCorrelation(zodiac, seasonKey){
+    var row = ASTRO_TABLE[zodiac.id][seasonKey];
+    var tipo = row[0], zcName = row[1], tcName = row[2], hex = row[3];
+    var seasonName = SEASONS[seasonKey].name;
+    if(tipo==='refuerzo'){
+      return { type:'refuerzo', hex:hex, colorName:tcName,
+        text:'Tu carta astral refuerza tu paleta: el '+zcName.toLowerCase()+' asociado a '+zodiac.label+' potencia directamente el '+tcName.toLowerCase()+' de tu temporada '+seasonName.toLowerCase()+'. Ese es tu color estrella para esta propuesta.' };
+    }
+    return { type:'acento', hex:hex, colorName:zcName,
+      text:'Tu signo suma una capa distinta a tu paleta de color: incorpora toques de '+zcName.toLowerCase()+' en accesorios o capas para conectar con tu energía de '+zodiac.element.toLowerCase()+', regida por '+zodiac.planet+', sin romper tu temporada de '+seasonName.toLowerCase()+'.' };
+  }
+
+  var SEASONS = {
+    primavera:{ name:'Primavera', desc:'colores cálidos, claros y vívidos', power:[
+        {n:'Coral vívido', h:'#FF7A5C'},{n:'Turquesa', h:'#2FB6A8'},{n:'Amarillo dorado', h:'#F2B705'}], avoid:{n:'negro azabache puro', h:'#0D0D0D'} },
+    verano:{ name:'Verano', desc:'colores fríos, suaves y difuminados', power:[
+        {n:'Azul empolvado', h:'#7C93B3'},{n:'Rosa malva', h:'#C48793'},{n:'Gris perla', h:'#B7B0A8'}], avoid:{n:'naranja neón', h:'#FF6A00'} },
+    otono:{ name:'Otoño', desc:'colores cálidos, terrosos y profundos', power:[
+        {n:'Terracota', h:'#B5651D'},{n:'Verde oliva', h:'#6B7A4F'},{n:'Mostaza', h:'#D4A020'}], avoid:{n:'rosa chicle frío', h:'#FF7AC6'} },
+    invierno:{ name:'Invierno', desc:'colores fríos, intensos y de alto contraste', power:[
+        {n:'Rojo verdadero', h:'#C8102E'},{n:'Azul marino', h:'#1B2A4A'},{n:'Blanco puro', h:'#F5F5F5'}], avoid:{n:'mostaza apagada', h:'#9C7A2E'} }
+  };
+
+  var CATS = {
+    autoridad:{ fem:'Autoridad', masc:'Autoridad',
+      desc:'tu presencia se impone antes de que hables. Cortes limpios, líneas rectas, colores con peso.' },
+    acogimiento:{ fem:'Acogimiento', masc:'Acogimiento',
+      desc:'tu energía dice "puedes confiar en mí". Texturas suaves, siluetas cómodas, colores cálidos de piel.' },
+    delicadeza:{ fem:'Delicadeza', masc:'Sutileza',
+      desc:'refinamiento sin esfuerzo. Telas fluidas, paletas suaves, detalles pequeños que se notan de cerca.' },
+    magnetismo:{ fem:'Sensualidad', masc:'Magnetismo',
+      desc:'atrae la mirada sin pedirlo. Siluetas que marcan forma, contraste entre prenda y piel.' },
+    modernidad:{ fem:'Modernidad', masc:'Modernidad',
+      desc:'mezclas inesperadas, una prenda statement, básicos que le dan espacio para brillar.' }
+  };
+
+  // ---------------- outfit styling ----------------
+  var NEUTRAL_HEX = { charcoal:'#33302C', cream:'#EDE4D3', denim:'#3B4A5E' };
+  var NEUTRAL_NAME = { charcoal:'gris oxford', cream:'crudo', denim:'denim' };
+
+  var CAT_STYLE = {
+    autoridad:   { styleName:'blazer',    topIdx:2, bottomNeutral:'charcoal', accentIdx:0 },
+    acogimiento: { styleName:'cardigan',  topIdx:1, bottomNeutral:'cream',    accentIdx:0 },
+    delicadeza:  { styleName:'blouse',    topIdx:0, bottomNeutral:'cream',    accentIdx:2 },
+    magnetismo:  { styleName:'fitted',    topIdx:2, bottomNeutral:'charcoal',accentIdx:1 },
+    modernidad:  { styleName:'statement', topIdx:1, bottomNeutral:'charcoal',accentIdx:2 }
+  };
+
+  var SENTENCE_TPL = {
+    blazer:   function(t,b,a){ return 'Blazer estructurado en '+t.toLowerCase()+' + camisa en tono neutro + pantalón recto en '+b+'.'; },
+    cardigan: function(t,b,a){ return 'Cárdigan o sweater en '+t.toLowerCase()+' + jean o pantalón cómodo + accesorio en '+a.toLowerCase()+'.'; },
+    blouse:   function(t,b,a){ return 'Blusa o camisa fluida en '+t.toLowerCase()+' + pantalón en tono '+b+' + accesorios en '+a.toLowerCase()+'.'; },
+    fitted:   function(t,b,a){ return 'Prenda ajustada en '+t.toLowerCase()+' + contraste en '+b+' + toque de '+a.toLowerCase()+'.'; },
+    statement:function(t,b,a){ return 'Prenda statement en '+t.toLowerCase()+' + básicos neutros + acento en '+a.toLowerCase()+'.'; }
+  };
+
+
+  function buildLook(catKey, season, variant){
+    var cfg = CAT_STYLE[catKey];
+    if(variant==='main'){
+      var top = season.power[cfg.topIdx], accent = season.power[cfg.accentIdx];
+      var bottomHex = NEUTRAL_HEX[cfg.bottomNeutral], bottomName = NEUTRAL_NAME[cfg.bottomNeutral];
+      return {
+        styleName:cfg.styleName, tagline:'Look para tu objetivo principal',
+        top:top, accent:accent, bottomHex:bottomHex, bottomName:bottomName,
+        sentence: SENTENCE_TPL[cfg.styleName](top.n, bottomName, accent.n)
+      };
+    }
+    var t2 = season.power[(cfg.topIdx+1)%3], a2 = season.power[(cfg.accentIdx+2)%3];
+    return {
+      styleName:'relajado', tagline:'Versión relajada de fin de semana',
+      top:t2, accent:a2, bottomHex:NEUTRAL_HEX.denim, bottomName:NEUTRAL_NAME.denim,
+      sentence:'Versión relajada: prenda en '+t2.n.toLowerCase()+' + jean o pantalón denim + detalle en '+a2.n.toLowerCase()+'.'
+    };
+  }
+
+  // ---------------- steps ----------------
+  var STEPS = ['intro','piel','ojos','cabello','cuerpo','edad','zodiaco','objetivo','presupuesto','resultado'];
+  var QUESTION_STEPS = ['piel','ojos','cabello','cuerpo','edad','zodiaco','objetivo','presupuesto'];
+
+  var state = { i:0, answers:{} };
+
+  function hexToRgb(h){ h=h.replace('#',''); return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]; }
+  function rgbToHex(r,g,b){ return '#'+[r,g,b].map(function(v){ v=Math.max(0,Math.min(255,Math.round(v))); var s=v.toString(16); return s.length<2?'0'+s:s; }).join(''); }
+  function mix(a,b,t){ var A=hexToRgb(a),B=hexToRgb(b); return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t); }
+
+  function currentStripColors(){
+    var base = ['#EADFCF','#DDD0BE','#D2C2AC','#C7B49A'];
+    var sk=state.answers.piel, ey=state.answers.ojos, ha=state.answers.cabello;
+    if(sk) base[0]=sk.color;
+    if(ha) base[1]=ha.color;
+    if(ey) base[2]=ey.color;
+    if(sk && ha) base[3]=mix(sk.color, ha.color, .5);
+    return base;
+  }
+
+  function computeSeason(){
+    var sk=state.answers.piel, ey=state.answers.ojos, ha=state.answers.cabello;
+    var warmth=(sk?sk.undertone:0)+(ey?ey.undertone:0)*0.7+(ha&&ha.undertone?ha.undertone:0);
+    var depth=(sk?sk.depth:1)+(ha?ha.depth:1);
+    var contrast=(ey?ey.contrast:1)+(ha?ha.contrast:1);
+    if(warmth>=0){
+      return (depth<2.2 && contrast<2.6) ? 'primavera' : 'otono';
+    } else {
+      return (depth<2.2 && contrast<2.6) ? 'verano' : 'invierno';
+    }
+  }
+
+  function bodyOptions(){ return BODY_F; }
+  function catLabel(key){ return CATS[key].fem; }
+
+  // ---------------- render ----------------
+  var stage = document.getElementById('stage');
+
+  function pipsHtml(){
+    var qIdx = QUESTION_STEPS.indexOf(STEPS[state.i]);
+    if(qIdx<0) return '';
+    var total = QUESTION_STEPS.length;
+    var html = '<div class="progress"><div class="pips">';
+    for(var k=0;k<total;k++){
+      var w = k<qIdx ? 100 : (k===qIdx?100:0);
+      html += '<div class="pip"><i style="width:'+w+'%"></i></div>';
+    }
+    html += '</div><div class="count mono">'+(qIdx+1)+' / '+total+'</div></div>';
+    return html;
+  }
+
+  function stripHtml(){
+    var c = currentStripColors();
+    return '<div class="strip">'+c.map(function(x){return '<span style="background:'+x+'"></span>';}).join('')+'</div>';
+  }
+
+  function optionCard(o, picked, showSwatch){
+    return '<button type="button" class="opt'+(picked?' picked':'')+(o.subtle?' subtle':'')+'" data-id="'+o.id+'">'+
+      (o.img ? '<img class="optimg" src="'+o.img+'" alt="" loading="lazy">' : '') +
+      (showSwatch ? '<span class="swatch" style="background:'+o.color+'"></span>' : '') +
+      '<span><span class="label">'+o.label+(o.sub?'<span class="sub">'+o.sub+'</span>':'')+'</span></span></button>';
+  }
+
+  function render(){
+    var step = STEPS[state.i];
+    var html = '';
+
+    if(step==='intro'){
+      html += '<div class="intro-layout"><div class="intro-copy"><div class="masthead"><h1>¿Qué colores te comunican?</h1>'+
+        '<p>Un diagnóstico de 3 minutos que cruza tu tono de piel, ojos, cabello, forma del cuerpo, edad y signo zodiacal para decirte qué colores y combinaciones te hacen ver mejor — para trabajo, redes o el día a día.</p></div>'+
+        '<div class="intro-swatches">'+['#F3DCC9','#E9C08B','#8A5330','#7C93B3','#B5651D','#C8102E','#6B7A4F'].map(function(c){return '<div style="background:'+c+'"></div>';}).join('')+'</div>'+
+        '<div class="card"><div class="qtitle">Antes de empezar</div>'+
+        '<p class="qhint">Responde con lo primero que pienses — no hay respuesta incorrecta. Al final verás tu categoría, tu paleta de tres colores clave, tu correlación astral y una combinación lista para usar.</p>'+
+        '<div class="facts"><div class="f"><b>8</b><span>preguntas rápidas</span></div><div class="f"><b>5</b><span>categorías de estilo</span></div><div class="f"><b>3+1</b><span>colores: paleta + acento astral</span></div></div>'+
+        '<div class="navrow" style="justify-content:flex-end"><button class="btn primary" id="start">Comenzar el quiz →</button></div></div></div>'+
+        '<img class="intro-photo" src="/quiz-assets/intro-editorial.jpg" width="896" height="1152" alt="Mujer con un look elegante en vino y dorado junto a prendas de distintas paletas de color" fetchpriority="high"></div>';
+      stage.innerHTML = html;
+      document.getElementById('start').onclick = function(){ go(1); };
+      return;
+    }
+
+    if(step==='resultado'){ renderResult(); return; }
+
+    // generic question steps
+    var cfg = {
+      piel:{ title:'¿Cómo describirías el tono de tu piel?', hint:'Elige la opción más cercana — el subtono importa más que lo clara u oscura que sea.', options:SKIN, key:'piel', swatch:true},
+      ojos:{ title:'¿De qué color son tus ojos?', hint:'', options:EYES, key:'ojos', swatch:true},
+      cabello:{ title:'¿Cuál es tu color de cabello natural?', hint:'Si lo tienes teñido, piensa en tu color base.', options:HAIR, key:'cabello', swatch:true},
+      cuerpo:{ title:'¿Cómo describirías la forma de tu cuerpo?', hint:'', options:bodyOptions(), key:'cuerpo', swatch:false},
+      edad:{ title:'¿En qué rango de edad estás?', hint:'Solo para adaptar el tono de las recomendaciones.', options:AGES.map(function(a){return {id:a,label:a};}), key:'edad', swatch:false},
+      zodiaco:{ title:'¿Cuál es tu signo zodiacal?', hint:'Lo cruzamos con tu paleta de color y la tendencia europea de la temporada para afinar tu propuesta final.', options:ZODIAC.map(function(z){return {id:z.id, label:z.symbol+' '+z.label, sub:z.dates, data:z, img:'/quiz-assets/zodiac/'+z.id+((z.id==='tauro'||z.id==='libra')?'.png':'.webp')};}).concat([{id:'sin_signo', label:'Prefiero ir directo a mi resultado de color', data:null, subtle:true}]), key:'zodiaco', swatch:false},
+      objetivo:{ title:'¿Cuál es tu objetivo principal ahora mismo?', hint:'Esto define tu categoría de estilo.', options:GOALS, key:'objetivo', swatch:false},
+      presupuesto:{ title:'¿Con qué presupuesto sueles renovar tu guardarropa?', hint:'Opcional — nos ayuda a afinar tus recomendaciones de compra. Puedes omitirlo.', options:[{id:'bajo',label:'Ajustado, priorizo básicos'},{id:'medio',label:'Moderado, 1-2 prendas buenas al mes'},{id:'alto',label:'Cómodo, invierto en calidad'}], key:'presupuesto', optional:true}
+    }[step];
+
+    var picked = state.answers[cfg.key];
+    html += stripHtml() + pipsHtml();
+    html += '<div class="card"><div class="qtitle">'+cfg.title+'</div>';
+    if(cfg.hint) html += '<p class="qhint">'+cfg.hint+'</p>';
+    html += '<div class="options'+(cfg.single?' single':'')+'">'+cfg.options.map(function(o){
+      return optionCard(o, picked && picked.id===o.id, !!cfg.swatch);
+    }).join('')+'</div>';
+    html += '<div class="navrow">'+
+      '<button class="btn ghost" id="back"'+(state.i===1?' disabled':'')+'>← Atrás</button>'+
+      '<button class="btn primary" id="next" '+(!picked && !cfg.optional?'disabled':'')+'>'+(cfg.optional && !picked ? 'Omitir →' : 'Siguiente →')+'</button>'+
+      '</div></div>';
+
+    stage.innerHTML = html;
+
+    Array.prototype.forEach.call(stage.querySelectorAll('.opt'), function(btn){
+      btn.onclick = function(){
+        var id = btn.getAttribute('data-id');
+        var opt = cfg.options.filter(function(o){return o.id===id;})[0];
+        state.answers[cfg.key] = opt;
+        render();
+      };
+    });
+    var backBtn = document.getElementById('back');
+    if(backBtn) backBtn.onclick = function(){ go(-1); };
+    var nextBtn = document.getElementById('next');
+    if(nextBtn) nextBtn.onclick = function(){ go(1); };
+  }
+
+  function renderResult(){
+    var seasonKey = computeSeason();
+    var season = SEASONS[seasonKey];
+    var goal = state.answers.objetivo || GOALS[0];
+    var catKey = goal.cat;
+    var cat = CATS[catKey];
+    var body = state.answers.cuerpo;
+    var age = state.answers.edad;
+    var label = catLabel(catKey);
+
+    var zodiac = state.answers.zodiaco ? state.answers.zodiaco.data : null;
+    var zcorr = zodiac ? zodiacCorrelation(zodiac, seasonKey) : null;
+    var trend = currentTrend(seasonKey);
+
+    var lookA = buildLook(catKey, season, 'main');
+    var lookB = buildLook(catKey, season, 'alt');
+    var weekendIndex = (CAT_STYLE[catKey].topIdx+1)%3;
+
+    function legend(look){
+      return '<div class="figlegend">'+
+        '<span><i style="background:'+look.top.h+'"></i>'+look.top.n+'</span>'+
+        '<span><i style="background:'+look.bottomHex+'"></i>'+ (look.bottomName.charAt(0).toUpperCase()+look.bottomName.slice(1)) +'</span>'+
+        '<span><i style="background:'+look.accent.h+'"></i>'+look.accent.n+'</span>'+
+      '</div>';
+    }
+
+    var summary = 'Mi resultado en "Colores que Comunican": '+label+' / '+season.name+
+      '. Colores poder: '+season.power.map(function(p){return p.n;}).join(', ')+'.'+
+      (zodiac ? ' Signo: '+zodiac.symbol+' '+zodiac.label+' ('+(zcorr.type==='refuerzo'?'refuerza mi paleta':'aporta acento en '+zcorr.colorName)+').' : '');
+
+    var html = '';
+    html += '<div class="tag">'+
+      '<div class="kicker">Tu resultado · Temporada de color: '+season.name+'</div>'+
+      '<h2>'+label+'</h2>'+
+      '<p class="desc">'+cat.desc+'</p>'+
+      '<img class="seasonhero" src="/quiz-assets/season-'+seasonKey+'.jpg" alt="Paleta de temporada '+season.name+'" loading="lazy">'+
+      '<div class="chips">'+season.power.map(function(p){
+        return '<div class="chip"><div class="sw" style="background:'+p.h+'"></div><div class="nm">'+p.n+'</div><div class="hex mono">'+p.h.toUpperCase()+'</div></div>';
+      }).join('') + (zcorr ? '<div class="chip '+(zcorr.type==='refuerzo'?'starred':'accent')+'"><div class="star">'+(zcorr.type==='refuerzo'?'✦ color estrella':'✦ acento astral')+'</div><div class="sw" style="background:'+zcorr.hex+'"></div><div class="nm">'+zcorr.colorName+'</div><div class="hex mono">'+zcorr.hex.toUpperCase()+'</div></div>' : '') + '</div>'+
+      '<div class="avoid"><span class="sw" style="background:'+season.avoid.h+'"></span> Evita: '+season.avoid.n+'</div>'+
+      (zodiac ? '<div class="block astral"><h3>'+zodiac.symbol+' Tu carta astral y tu color — '+zodiac.label+'</h3>'+
+        '<p class="astral-meta">Elemento '+zodiac.element+' · Regido por '+zodiac.planet+'</p>'+
+        '<div class="figlegend" style="margin-bottom:8px;"><span><i style="background:'+zcorr.hex+'"></i>'+zcorr.colorName+'</span></div>'+
+        '<p>'+zcorr.text+'</p>'+
+      '</div>' : '')+
+      '<div class="block"><h3>Tu temporada en la pasarela</h3>'+
+        '<p class="astral-meta">'+trend.label+'</p>'+
+        '<div class="figlegend" style="margin-bottom:8px;">'+trend.colors.map(function(c){ return '<span><i style="background:'+c.h+'"></i>'+c.n+' <span class="mono">'+c.h.toUpperCase()+'</span></span>'; }).join('')+'</div>'+
+        '<p>Estos tonos del '+trend.label+' combinan con tu paleta de '+season.name.toLowerCase()+'.</p>'+
+      '</div>'+
+      '<div class="block"><h3>Combinación lista para probar</h3><p>'+lookA.sentence+'</p></div>'+
+      '<div class="models">'+
+        '<h3>Modelos con tu paleta</h3>'+
+        '<p class="sub">Fotografía editorial de looks con los colores de tu paleta y tu categoría de estilo.</p>'+
+        '<div class="figrow">'+
+          '<div class="figcard"><img class="lookimg" src="/quiz-assets/look-'+catKey+'-'+seasonKey+'.jpg" alt="Look '+label+' en paleta '+season.name+'" loading="lazy"><div class="figtag">'+lookA.tagline+'</div><p class="figtxt">'+lookA.sentence+'</p>'+legend(lookA)+'</div>'+
+          '<div class="figcard"><img class="lookimg" src="/quiz-assets/weekend-'+seasonKey+'-'+weekendIndex+'.jpg" alt="Look relajado en '+lookB.top.n+' con denim y detalle en '+lookB.accent.n+'" loading="lazy"><div class="figtag">'+lookB.tagline+'</div><p class="figtxt">'+lookB.sentence+'</p>'+legend(lookB)+'</div>'+
+        '</div>'+
+      '</div>'+
+      (body ? '<div class="block"><h3>Para tu forma de cuerpo ('+body.label+')</h3><p>'+body.tip+'</p></div>' : '')+
+      (age ? '<div class="block"><h3>Adaptado a tu etapa ('+age.label+')</h3><p>Estas recomendaciones consideran los cortes y proporciones que mejor funcionan en tu rango de edad actual — esto se afina más dentro de la membresía.</p></div>' : '')+
+      '<div class="cta">'+
+        '<p>Esto es solo tu resultado gratis. La membresía de Colores que Comunican te da paletas ampliadas, combinaciones nuevas cada mes y sugerencias de accesorios (joyería, bolsos, lentes, cinturones) elegidas para combinar a la perfección con cada outfit propuesto — para mujeres.</p>'+
+        '<div class="cta-row">'+
+          '<button class="btn primary" id="subscribe">Quiero la membresía completa</button>'+
+          '<button class="btn ghost" id="copy">Copiar mi resultado</button>'+
+          '<button class="btn ghost" id="restart">Repetir el quiz</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="foot">Prototipo del quiz descrito en el plan de negocio de <strong>Colores que Comunican</strong>. La lógica de color usada aquí es una simplificación educativa del análisis de estación de color.</div>';
+
+    stage.innerHTML = html;
+
+    document.getElementById('restart').onclick = function(){ state = {i:0, answers:{}}; render(); };
+    document.getElementById('subscribe').onclick = function(){
+      window.open('https://go.hotmart.com/Y107660224H', '_blank', 'noopener');
+    };
+    document.getElementById('copy').onclick = function(){
+      var b=document.getElementById('copy');
+      function done(ok){ b.textContent = ok? '¡Copiado!' : 'Cópialo manualmente: '+summary; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(summary).then(function(){done(true);}, function(){done(false);});
+      } else { done(false); }
+    };
+  }
+
+  function go(dir){
+    var next = state.i + dir;
+    if(next<0 || next>=STEPS.length) return;
+    state.i = next;
+    render();
+  }
+
+  render();
+})();
+</script>

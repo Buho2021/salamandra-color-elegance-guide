@@ -1,0 +1,7 @@
+# Architecture rules
+
+- Keep each home section in a separate component composed in the home page, so section changes remain isolated from the rest of the landing.
+- Keep monthly capsule preview eligibility in a typed data module with rule tests; the showcase is promotional presentation, not an authentication or content-access gate.
+- Keep available capsule editions and their assets in one typed catalog shared by the home showcase and public archive, so piece details and sample eligibility cannot drift between views.
+- Load editorial fonts through the shared idempotent hook on each editorial view, so direct archive visits retain the same typography as the home.
+- Select quiz result photos by season and the existing outfit color indices; share weekend assets for identical combinations so photography stays aligned with recommendation logic.
