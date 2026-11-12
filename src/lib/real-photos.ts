@@ -11,7 +11,19 @@ import linenPouch from "@/assets/real/saquito-lienzo.webp.asset.json";
 import printingShare from "@/assets/real/taller-serigrafia-1-share.jpg.asset.json";
 import processShare from "@/assets/real/taller-serigrafia-2-share.jpg.asset.json";
 import dragShare from "@/assets/real/nice-drags-share.jpg.asset.json";
-export const realSharePhotos: Record<string, string> = { "/": printingShare.url, "/moda-consciente": processShare.url, "/moda-consciente/accesorios": processShare.url, "/nice": dragShare.url };
+import canvasSecond from "@/assets/real/mochila-lona-estampada-2.webp.asset.json";
+import printingDetail from "@/assets/real/detalle-serigrafia.webp.asset.json";
+import sewingDetail from "@/assets/real/detalle-costura.webp.asset.json";
+import jacketFront from "@/assets/real/chaqueta-salamandra-frente.webp.asset.json";
+import jacketMannequin from "@/assets/real/chaqueta-salamandra-maniqui.webp.asset.json";
+import jacketDetail from "@/assets/real/chaqueta-salamandra-detalle.webp.asset.json";
+import jacketBack from "@/assets/real/chaqueta-salamandra-espalda.webp.asset.json";
+import christmasBag from "@/assets/real/bolso-lienzo-navidad.webp.asset.json";
+import juteTote from "@/assets/real/bolso-yute-tote.webp.asset.json";
+import linenCord from "@/assets/real/bolso-lienzo-cordon-yute.webp.asset.json";
+import printingDetailShare from "@/assets/real/detalle-serigrafia-share.jpg.asset.json";
+import jacketShare from "@/assets/real/chaqueta-salamandra-frente-share.jpg.asset.json";
+export const realSharePhotos: Record<string, string> = { "/": printingShare.url, "/moda-consciente": processShare.url, "/moda-consciente/accesorios": processShare.url, "/nice": dragShare.url, "/moda-consciente/bolsos-empresas": printingDetailShare.url, "/moda-consciente/salamandra-clothes": jacketShare.url };
 export const realPhotos = {
  printing: { src: printing.url, alt: "Serigrafía artesanal de prendas en el taller de Salamandra", width: 1400, height: 1400 },
  process: { src: process.url, alt: "Impresión manual con una máquina de serigrafía en el taller de Salamandra", width: 1400, height: 933 },
@@ -23,4 +35,14 @@ export const realPhotos = {
  linen: { src: linen.url, alt: "Parte posterior de una mochila de lienzo con tiras de tela sobre fondo negro", width: 1080, height: 1080 },
  jutePouch: { src: jutePouch.url, alt: "Saquito de yute natural atado con cordón sobre fondo negro", width: 1080, height: 1080 },
  linenPouch: { src: linenPouch.url, alt: "Saquito alargado de lienzo claro con cierre de cordón sobre fondo negro", width: 1080, height: 1080 },
+ canvasSecond: { src: canvasSecond.url, alt: "Mochila de lona con estampado floral azul y cordones sobre fondo negro", width: 1080, height: 1080 },
+ printingDetail: { src: printingDetail.url, alt: "Detalle de un diseño estampado por serigrafía sobre tela clara", width: 1080, height: 720 },
+ sewingDetail: { src: sewingDetail.url, alt: "Detalle de las costuras y unión de telas de un bolso artesanal de Salamandra", width: 1080, height: 720 },
+ jacketFront: { src: jacketFront.url, alt: "Frente de la chaqueta Salamandra Clothes en naranja y negro, con cierre blanco y logo bordado", width: 787, height: 1400 },
+ jacketMannequin: { src: jacketMannequin.url, alt: "Chaqueta Salamandra Clothes naranja y negra sobre maniquí, vista frontal", width: 787, height: 1400 },
+ jacketDetail: { src: jacketDetail.url, alt: "Detalle del bolsillo, las costuras y el cierre de la chaqueta Salamandra Clothes", width: 787, height: 1400 },
+ jacketBack: { src: jacketBack.url, alt: "Espalda de la chaqueta Salamandra Clothes naranja y negra con capucha", width: 787, height: 1400 },
+ christmasBag: { src: christmasBag.url, alt: "Bolso de lienzo con estampado navideño y cierre de cordón sobre fondo negro", width: 1080, height: 1080 },
+ juteTote: { src: juteTote.url, alt: "Bolso tote de yute natural con asas largas sobre fondo negro", width: 1080, height: 1080 },
+ linenCord: { src: linenCord.url, alt: "Bolso de lienzo claro con cierre de cordón de yute sobre fondo negro", width: 1080, height: 1080 },
 } as const;
