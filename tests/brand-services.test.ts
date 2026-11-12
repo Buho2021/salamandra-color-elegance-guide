@@ -1,0 +1,7 @@
+import { test, expect } from 'bun:test';
+import { colorPackages, reservationLink, eventRequestLink, contactRequestLink, contactReasons } from '../src/lib/brand-services';
+const message = (url: string) => new URL(url).searchParams.get('text');
+for (const name of ['Esencial', 'Estratégico', 'Integral']) test(`reservation carries ${name}`, () => { expect(colorPackages.some(p => p.name === name)).toBe(true); expect(message(reservationLink(name))).toContain(`Paquete: ${name}`); });
+test('event sends every supplied field to the specified WhatsApp', () => { const url = eventRequestLink({ name: 'Ana', phone: '0990000000', type: 'Ferias', date: '2027-02-10', city: 'Quito', capacity: '150', budget: '2500', message: 'Diseño local' }); expect(new URL(url).origin + new URL(url).pathname).toBe('https://wa.me/593987970263'); expect(message(url)).toBe('Hola Salamandra, quiero cotizar mi evento.\nNombre: Ana\nTeléfono: 0990000000\nTipo de evento: Ferias\nFecha: 2027-02-10\nCiudad: Quito\nAforo estimado: 150\nPresupuesto aproximado: 2500\nMensaje: Diseño local'); });
+test('contact sends all fields', () => { expect(message(contactRequestLink({ name: 'Ana', phone: '0980000000', reason: 'NiCe', message: 'Consulta de diseño' }))).toBe('Hola Salamandra, quiero contactarlas.\nNombre: Ana\nTeléfono: 0980000000\nMotivo: NiCe\nMensaje: Consulta de diseño'); });
+test('contact offers all six requested reasons', () => { expect([...contactReasons]).toEqual(['Bolsos para empresas', 'Ropa', 'Asesoría de color', 'Eventos', 'NiCe', 'Otro']); });
