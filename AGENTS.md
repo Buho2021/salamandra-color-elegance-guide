@@ -4,6 +4,7 @@
 - Store brand destinations and business contact/order constraints in a typed shared module so homepage and upcoming pages use consistent navigation and values.
 - Keep product specifications, prices, available sizes and WhatsApp message builders in a tested typed catalog; quote forms validate locally and open WhatsApp without storing data or creating payments.
 - Keep service request builders in a tested typed module and reuse one local WhatsApp form for event and contact requests; keep draft Journal content in a shared catalog so listing and articles stay aligned.
+- Keep route SEO and floating WhatsApp eligibility in a tested shared catalog; mount Helmet metadata separately from page content and use optimized public share renditions of the actual page images. Static fallback metadata and LocalBusiness live in index.html; client metadata does not provide server-rendered social previews.
 
 - Keep each home section in a separate component composed in the home page, so section changes remain isolated from the rest of the landing.
 - Keep monthly capsule preview eligibility in a typed data module with rule tests; the showcase is promotional presentation, not an authentication or content-access gate.
