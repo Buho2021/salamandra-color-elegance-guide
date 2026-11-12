@@ -1,7 +1,7 @@
 import { Leaf, Palette, Scissors } from "lucide-react";
 import { realPhotos } from "@/lib/real-photos";
 const pillars = [
-  { Icon: Leaf, name: "Materiales sostenibles", text: "Cambrella biodegradable, algodón 100% orgánico y yute. Materiales elegidos con respeto por nuestro planeta." },
+  { Icon: Leaf, name: "Materiales sostenibles", photo: realPhotos.sewingDetail, text: "Cambrella biodegradable, algodón 100% orgánico y yute. Materiales elegidos con respeto por nuestro planeta." },
   { Icon: Palette, name: "Color con estrategia", text: "Colores que hablan de ti, de tu marca y de lo que quieres comunicar." },
   { Icon: Scissors, name: "Manos ecuatorianas", photo: realPhotos.inks, text: "Diseño y confección artesanal en Ecuador. El cuidado de cada detalle, desde la idea hasta la última puntada." },
 ];
