@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import editorial from "@/assets/salamandra-editorial.jpg";
+import { realPhotos } from "@/lib/real-photos";
 import { corporateBags } from "@/lib/salamandra";
 
 const BrandHero = () => (
   <section className="salamandra-hero relative flex items-center bg-cream overflow-hidden" aria-labelledby="brand-hero-title">
-    <img src={editorial} alt="Moda sostenible ecuatoriana: prendas naturales y bolso de yute" width={1536} height={1024} fetchPriority="high" className="salamandra-hero-photo absolute inset-0 w-full h-full object-cover" />
-    <div className="absolute inset-0 bg-cream/70 md:bg-cream/10" />
+    <img src={realPhotos.printing.src} alt={realPhotos.printing.alt} width={1400} height={1400} fetchPriority="high" className="salamandra-hero-photo absolute inset-0 w-full h-full object-cover" />
+    <div className="absolute inset-0 bg-cream/80 md:bg-cream/70" />
     <div className="relative max-w-7xl w-full mx-auto px-6 md:px-12 pt-28 pb-20">
       <div className="max-w-xl">
         <p className="inline-flex items-center gap-2 text-xs font-medium text-charcoal mb-6"><span className="w-2 h-2 rounded-full bg-rose-dark" />Hecho en Ecuador</p>

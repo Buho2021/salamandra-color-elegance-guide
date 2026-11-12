@@ -1,9 +1,9 @@
 export const siteUrl = 'https://www.salamandra.ec';
 export const pageMetadata: Record<string, { title: string; description: string; image?: string; article?: boolean }> = {
  '/': { title: 'Inicio', description: 'Moda consciente hecha en Ecuador: bolsos ecológicos, ropa upcycling, asesoría de color, diseños NiCe y eventos de moda y cultura.', image: 'inicio' },
- '/moda-consciente': { title: 'Moda consciente', description: 'Descubre bolsos ecológicos personalizados, llaveros y ropa upcycling de Salamandra. Diseño y confección artesanal en Ecuador.', image: 'moda' },
+ '/moda-consciente': { title: 'Moda consciente', description: 'Descubre bolsos ecológicos personalizados, llaveros y ropa upcycling de Salamandra. Diseño y confección artesanal en Ecuador.', image: 'proceso' },
  '/moda-consciente/bolsos-empresas': { title: 'Bolsos ecológicos para empresas', description: 'Cotiza bolsos personalizados para tu marca desde 100 unidades. Cambrella, lona, lienzo y yute, confeccionados e impresos a mano en Ecuador.', image: 'moda' },
- '/moda-consciente/accesorios': { title: 'Llaveros ecológicos', description: 'Llaveros ecológicos deportivos y rockeros con personalidad. Descubre las líneas de accesorios Salamandra y pide por WhatsApp.', image: 'accesorios' },
+ '/moda-consciente/accesorios': { title: 'Llaveros ecológicos', description: 'Llaveros ecológicos deportivos y rockeros con personalidad. Descubre las líneas de accesorios Salamandra y pide por WhatsApp.', image: 'proceso' },
  '/moda-consciente/salamandra-clothes': { title: 'Salamandra Clothes', description: 'Hoodies upcycling y streetwear: Mecha 1, Mecha 2, Colosal Titan y Toxic Shield. Consulta tallas y realiza tu pedido por WhatsApp.', image: 'ropa' },
  '/nice': { title: 'NiCe, diseños de Nicole Cevallos', description: 'Conoce NiCe: diseños exclusivos de Nicole Cevallos, lencería y propuestas DRAGs para la expresión personal y escénica.', image: 'nice' },
  '/asesoria-de-color': { title: 'Asesoría de color', description: 'Explora los colores que comunican quién eres con Nicole Cevallos. Asesoría online y presencial en Ecuador, paquetes y reservas por WhatsApp.', image: 'color' },

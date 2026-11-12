@@ -8,6 +8,7 @@
 - Keep route SEO and floating WhatsApp eligibility in a tested shared catalog; mount Helmet metadata separately from page content and use optimized public share renditions of the actual page images. Static fallback metadata and LocalBusiness live in index.html; client metadata does not provide server-rendered social previews.
 
 - Keep each home section in a separate component composed in the home page, so section changes remain isolated from the rest of the landing.
+- Share optimized owner photographs and Spanish alt text through a typed photo catalog backed by CDN pointers; preserve originals and do not substitute a different product for missing photographs.
 - Keep monthly capsule preview eligibility in a typed data module with rule tests; the showcase is promotional presentation, not an authentication or content-access gate.
 - Keep available capsule editions and their assets in one typed catalog shared by the home showcase and public archive, so piece details and sample eligibility cannot drift between views.
 - Load editorial fonts through the shared idempotent hook on each editorial view, so direct archive visits retain the same typography as the home.

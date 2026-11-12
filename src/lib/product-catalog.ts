@@ -25,6 +25,8 @@ export const hoodies = [
   { id: "toxic-shield", name: "Toxic Shield", price: 60, description: "Upcycling · Streetwear" },
 ] as const;
 export function whatsappLink(message: string) { return `${brandContact.whatsapp}?text=${encodeURIComponent(message)}`; }
+export const salamandraJacket = { name: "Chaqueta Salamandra Clothes", price: "Por confirmar" } as const;
+export function jacketLink() { return whatsappLink(`Hola Salamandra, quiero pedir la ${salamandraJacket.name}. Quisiera confirmar el precio y la disponibilidad.`); }
 export type BagQuote = { name: string; company: string; phone: string; material: string; model: string; quantity: number; colors: number; message: string };
 export function quoteLink(data: BagQuote) {
   if (!Number.isInteger(data.quantity) || data.quantity < corporateBags.minimumUnits) throw new Error("El pedido mínimo es de 100 unidades.");
