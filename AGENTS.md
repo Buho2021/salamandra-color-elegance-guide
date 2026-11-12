@@ -2,6 +2,7 @@
 - Treat design.md as the single editable style source; the Vite design plugin generates shared CSS/button tokens and Tailwind reads its scales to prevent visual drift.
 - Keep the brand homepage and its shared navigation/footer separate from both membership pages; preserve public quiz/archive URLs and redirect legacy English entry to retain existing bookmarks.
 - Store brand destinations and business contact/order constraints in a typed shared module so homepage and upcoming pages use consistent navigation and values.
+- Keep product specifications, prices, available sizes and WhatsApp message builders in a tested typed catalog; quote forms validate locally and open WhatsApp without storing data or creating payments.
 
 - Keep each home section in a separate component composed in the home page, so section changes remain isolated from the rest of the landing.
 - Keep monthly capsule preview eligibility in a typed data module with rule tests; the showcase is promotional presentation, not an authentication or content-access gate.

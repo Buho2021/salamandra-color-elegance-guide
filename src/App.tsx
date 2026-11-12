@@ -7,6 +7,11 @@ import Index from "./pages/Index";
 import IndexEN from "./pages/IndexEN";
 import Salamandra from "./pages/Salamandra";
 import BrandUpcoming from "./pages/BrandUpcoming";
+import ConsciousFashion from "./pages/ConsciousFashion";
+import CorporateBags from "./pages/CorporateBags";
+import EcologicalAccessories from "./pages/EcologicalAccessories";
+import SalamandraClothes from "./pages/SalamandraClothes";
+import Nice from "./pages/Nice";
 import { upcomingPages } from "./lib/salamandra";
 import NotFound from "./pages/NotFound";
 import Quiz from "./pages/Quiz";
@@ -22,7 +27,12 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Salamandra />} />
-          {upcomingPages.map(page => <Route key={page.path} path={page.path} element={<BrandUpcoming title={page.label} />} />)}
+          <Route path="/moda-consciente" element={<ConsciousFashion />} />
+          <Route path="/moda-consciente/bolsos-empresas" element={<CorporateBags />} />
+          <Route path="/moda-consciente/accesorios" element={<EcologicalAccessories />} />
+          <Route path="/moda-consciente/salamandra-clothes" element={<SalamandraClothes />} />
+          <Route path="/nice" element={<Nice />} />
+          {upcomingPages.filter(page => !["/moda-consciente", "/moda-consciente/bolsos-empresas", "/nice"].includes(page.path)).map(page => <Route key={page.path} path={page.path} element={<BrandUpcoming title={page.label} />} />)}
           <Route path="/colores-que-comunican" element={<Index />} />
           <Route path="/en/colores-que-comunican" element={<IndexEN />} />
           <Route path="/en" element={<Navigate to="/en/colores-que-comunican" replace />} />
