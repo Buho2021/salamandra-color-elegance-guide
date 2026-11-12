@@ -1,5 +1,4 @@
 /* Generated from design.md. */
-@layer base {
   :root {
     /* Brand Colors - Elegant Feminine Palette */
     --background: 0 0% 100%;
@@ -111,6 +110,3 @@
     --sidebar-border: 30 15% 25%;
     --sidebar-ring: 345 45% 65%;
   }
-}
-
-

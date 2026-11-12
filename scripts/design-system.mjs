@@ -12,7 +12,9 @@ export function readDesign() {
 export function syncDesign() {
   const design = readDesign();
   mkdirSync(new URL('src/styles/', root), { recursive: true });
-  const output = { 'src/styles/design-tokens.css': `/* Generated from design.md. */\n${design.site}\n`, 'public/quiz-design.css': `/* Generated from design.md. */\n${design.quiz}\n`, 'src/styles/button-tokens.json': JSON.stringify(design.buttons, null, 2) + '\n' };
+  // Plain CSS also passes standalone CSS checks; site tokens do not need a Tailwind layer.
+  const site = design.site.replace(/^@layer base \{\n/, '').replace(/\n\}\s*$/, '');
+  const output = { 'src/styles/design-tokens.css': `/* Generated from design.md. */\n${site}\n`, 'public/quiz-design.css': `/* Generated from design.md. */\n${design.quiz}\n`, 'src/styles/button-tokens.json': JSON.stringify(design.buttons, null, 2) + '\n' };
   for (const [path, content] of Object.entries(output)) {
     let previous; try { previous = readFileSync(new URL(path, root), 'utf8'); } catch {}
     if (content !== previous) writeFileSync(new URL(path, root), content);

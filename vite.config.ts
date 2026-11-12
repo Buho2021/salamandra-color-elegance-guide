@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, type HmrContext } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => ({
     {
       name: "documented-design-system",
       buildStart() { syncDesign(); },
-      handleHotUpdate({ file, server }) {
+      handleHotUpdate({ file, server }: HmrContext) {
         if (!file.endsWith("/design.md")) return;
         syncDesign();
         server.ws.send({ type: "full-reload" });
