@@ -1,103 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
-
+/* Generated from design.md. */
+@import "./styles/design-tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer base {
-  :root {
-    /* Brand Colors - Elegant Feminine Palette */
-    --background: 0 0% 100%;
-    --foreground: 25 30% 15%;
-
-    --card: 45 30% 97%;
-    --card-foreground: 25 30% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 25 30% 15%;
-
-    /* Primary - Soft Rose */
-    --primary: 345 70% 88%;
-    --primary-foreground: 25 30% 15%;
-
-    /* Secondary - Soft Lemon */
-    --secondary: 48 60% 93%;
-    --secondary-foreground: 25 30% 15%;
-
-    /* Muted - Beige */
-    --muted: 40 30% 94%;
-    --muted-foreground: 25 15% 40%;
-
-    /* Accent - Capri Blue */
-    --accent: 200 60% 90%;
-    --accent-foreground: 25 30% 15%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 40 25% 85%;
-    --input: 40 25% 85%;
-    --ring: 345 50% 65%;
-
-    --radius: 0.5rem;
-
-    /* Custom brand colors */
-    --rose: 345 70% 88%;
-    --rose-dark: 345 50% 65%;
-    --lemon: 48 60% 93%;
-    --capri: 200 60% 90%;
-    --beige: 40 30% 94%;
-    --cream: 45 40% 96%;
-    --charcoal: 25 30% 15%;
-    --taupe: 25 15% 40%;
-    --zodiac-gold: 43 55% 53%;
-    --showcase-wine: 352 41% 39%;
-    --showcase-gold: 36 56% 42%;
-    --showcase-on-wine: 45 40% 96%;
-    --showcase-on-gold: 0 0% 100%;
-    --showcase-photo: 0 0% 85%;
-
-    /* Sidebar */
-    --sidebar-background: 45 40% 96%;
-    --sidebar-foreground: 25 30% 15%;
-    --sidebar-primary: 345 50% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 200 60% 90%;
-    --sidebar-accent-foreground: 25 30% 15%;
-    --sidebar-border: 40 25% 85%;
-    --sidebar-ring: 345 50% 65%;
-  }
-
-  .dark {
-    --background: 30 10% 10%;
-    --foreground: 45 30% 95%;
-    --card: 30 10% 15%;
-    --card-foreground: 45 30% 95%;
-    --popover: 30 10% 12%;
-    --popover-foreground: 45 30% 95%;
-    --primary: 345 45% 65%;
-    --primary-foreground: 30 10% 10%;
-    --secondary: 48 30% 25%;
-    --secondary-foreground: 45 30% 95%;
-    --muted: 30 15% 20%;
-    --muted-foreground: 40 15% 65%;
-    --accent: 200 40% 30%;
-    --accent-foreground: 45 30% 95%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 45 30% 95%;
-    --border: 30 15% 25%;
-    --input: 30 15% 25%;
-    --ring: 345 45% 65%;
-    --sidebar-background: 30 10% 12%;
-    --sidebar-foreground: 45 30% 95%;
-    --sidebar-primary: 345 45% 65%;
-    --sidebar-primary-foreground: 30 10% 10%;
-    --sidebar-accent: 200 40% 30%;
-    --sidebar-accent-foreground: 45 30% 95%;
-    --sidebar-border: 30 15% 25%;
-    --sidebar-ring: 345 45% 65%;
-  }
-}
 
 @layer base {
   * {
@@ -125,11 +30,11 @@
 
 @layer components {
   .showcase-serif {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--font-editorial);
     letter-spacing: 0;
   }
   .showcase-mono {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-mono);
     letter-spacing: 0;
   }
   .showcase-wine { color: hsl(var(--showcase-wine)); }
@@ -153,7 +58,7 @@
   }
 
   .elegant-shadow {
-    box-shadow: 0 4px 30px -5px hsl(var(--charcoal) / 0.08);
+    box-shadow: var(--shadow-elegant);
   }
 
   .hover-lift {
@@ -162,6 +67,7 @@
 
   .hover-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px -10px hsl(var(--charcoal) / 0.12);
+    box-shadow: var(--shadow-lift);
   }
 }
+

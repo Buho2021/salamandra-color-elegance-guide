@@ -1,10 +1,14 @@
 import type { Config } from "tailwindcss";
+import { readDesign } from "./scripts/design-system.mjs";
+
+const design = readDesign();
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./design.md", "./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
+    ...design.theme,
     container: {
       center: true,
       padding: "2rem",
@@ -14,13 +18,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        body: ['"Outfit"', 'system-ui', 'sans-serif'],
+        ...design.theme.fontFamily,
       },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        overlay: "hsl(var(--overlay))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
