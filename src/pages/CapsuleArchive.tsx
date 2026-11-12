@@ -20,7 +20,7 @@ const CapsuleArchive = () => {
       <main className="pt-28">
         <div className="container-narrow px-6">
           <Button variant="link" className="px-0" asChild>
-            <Link to={edition ? "/archivo" : "/"}><ArrowLeft aria-hidden="true" />{edition ? "Todas las vitrinas" : "Volver al inicio"}</Link>
+            <Link to={edition ? "/archivo" : "/colores-que-comunican"}><ArrowLeft aria-hidden="true" />{edition ? "Todas las vitrinas" : "Volver al inicio"}</Link>
           </Button>
         </div>
         {edition ? <MonthlyShowcaseSection edition={edition} archived /> : (

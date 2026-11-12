@@ -1,4 +1,6 @@
 # Architecture rules
+- Treat design.md as the single editable style source; the Vite design plugin generates shared CSS/button tokens and Tailwind reads its scales to prevent visual drift.
+- Keep the temporary brand homepage separate from both membership pages; preserve public quiz/archive URLs and redirect legacy English entry to retain existing bookmarks.
 
 - Keep each home section in a separate component composed in the home page, so section changes remain isolated from the rest of the landing.
 - Keep monthly capsule preview eligibility in a typed data module with rule tests; the showcase is promotional presentation, not an authentication or content-access gate.

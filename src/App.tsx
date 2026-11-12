@@ -2,8 +2,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
+import IndexEN from "./pages/IndexEN";
+import Salamandra from "./pages/Salamandra";
 import NotFound from "./pages/NotFound";
 import Quiz from "./pages/Quiz";
 import CapsuleArchive from "./pages/CapsuleArchive";
@@ -17,8 +19,10 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/en" element={<Index />} />
+          <Route path="/" element={<Salamandra />} />
+          <Route path="/colores-que-comunican" element={<Index />} />
+          <Route path="/en/colores-que-comunican" element={<IndexEN />} />
+          <Route path="/en" element={<Navigate to="/en/colores-que-comunican" replace />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/archivo" element={<CapsuleArchive />} />
           <Route path="/archivo/:capsuleId" element={<CapsuleArchive />} />
