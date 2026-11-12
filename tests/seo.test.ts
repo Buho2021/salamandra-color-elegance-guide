@@ -1,0 +1,8 @@
+import { test, expect } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { pageMetadata, showFloatingWhatsapp, siteUrl, localBusiness } from '../src/lib/seo';
+test('WhatsApp excluded from membership routes and descendants in both languages', () => { for (const p of ['/colores-que-comunican', '/colores-que-comunican/', '/colores-que-comunican/ejemplo', '/en/colores-que-comunican', '/en/colores-que-comunican/ejemplo']) expect(showFloatingWhatsapp(p)).toBe(false); });
+test('WhatsApp available on all other public pages', () => { for (const p of Object.keys(pageMetadata).filter(p => !p.includes('colores-que-comunican'))) expect(showFloatingWhatsapp(p)).toBe(true); });
+test('each canonical public route has unique title and description', () => { const entries = Object.values(pageMetadata); expect(new Set(entries.map(e => e.title)).size).toBe(entries.length); expect(new Set(entries.map(e => e.description)).size).toBe(entries.length); });
+test('sitemap lists every public canonical route on Salamandra domain without artificial lastmod', () => { const xml = readFileSync('public/sitemap.xml', 'utf8'); for (const p of Object.keys(pageMetadata)) expect(xml).toContain(`<loc>${siteUrl}${p}</loc>`); expect(xml).not.toContain('<lastmod>'); });
+test('business schema uses both supplied phones, Ecuador, and no email', () => { expect(localBusiness.telephone).toEqual(['0987970263','0998135903']); expect(localBusiness.areaServed.name).toBe('Ecuador'); expect(localBusiness.address.addressCountry).toBe('EC'); expect(localBusiness).not.toHaveProperty('email'); const html=readFileSync('index.html','utf8'); const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] || '{}'); expect(schema).toEqual(localBusiness); });

@@ -19,6 +19,8 @@ import Nice from "./pages/Nice";
 import NotFound from "./pages/NotFound";
 import Quiz from "./pages/Quiz";
 import CapsuleArchive from "./pages/CapsuleArchive";
+import SiteMetadata from "./components/SiteMetadata";
+import FloatingWhatsApp from "./components/salamandra/FloatingWhatsApp";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +30,8 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <SiteMetadata />
+        <FloatingWhatsApp />
         <Routes>
           <Route path="/" element={<Salamandra />} />
           <Route path="/moda-consciente" element={<ConsciousFashion />} />

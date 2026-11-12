@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Fase 4: WhatsApp flotante con exclusiones, SEO de 18 rutas, imágenes sociales optimizadas, sitemap/robots para salamandra.ec, LocalBusiness y menú/pie móvil verificados; membresía y pagos intactos. Contacto no tiene hero: sin imagen social inventada.
+- [ ] Fase 4: vistas previas sociales específicas por ruta en rastreadores sin JavaScript requieren renderizado servidor y publicación; el sitio actual conserva metadatos estáticos de respaldo. Textos alternativos ingleses de la membresía se conservaron para respetar la prohibición de cambiar su contenido.
 - [x] Fase 3B: asesoría, eventos, Journal con tres borradores y contacto; formularios WhatsApp, paquetes, quiz y vistas móvil/escritorio verificados. Foto real de Nicole y confirmación de paquetes pendientes del propietario.
 - [x] Fase 3A: catálogo de moda, bolsos y cotización WhatsApp, accesorios, hoodies con tallas y NiCe.
 - [x] Fase 3A: mínimos, precios, mensajes WhatsApp y vistas móvil/escritorio verificados; membresía y pagos intactos. Biografía de Nicole pendiente de contenido.
