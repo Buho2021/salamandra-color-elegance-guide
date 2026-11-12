@@ -643,6 +643,12 @@ Definiciones originales de composición, tipografía editorial, color de botones
 }
 
 @layer components {
+  /* Brand homepage only: existing palette and typography, membership unchanged. */
+  .salamandra-hero { min-height: calc(100svh - 40px); }
+  .salamandra-hero-photo { object-position: 68% center; }
+  @media (min-width: 768px) {
+    .salamandra-hero-photo { object-position: center; }
+  }
   .showcase-serif {
     font-family: var(--font-editorial);
     letter-spacing: 0;

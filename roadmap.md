@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Fase 2: portada Salamandra con menú móvil, foto editorial, cuatro líneas, pilares, testimonios de ejemplo, WhatsApp y pie.
+- [ ] Fase 2: páginas Próximamente para destinos nuevos; verificar navegación y conservación de membresía.
 - [x] Documentar y centralizar los tokens actuales en design.md sin rediseñar.
 - [x] Trasladar la membresía a /colores-que-comunican y /en/colores-que-comunican; conservar quiz, Hotmart y Pixel.
 - [x] Crear y verificar portada temporal Salamandra, navegación y versiones móvil/escritorio. Nombre como marca temporal; logo oficial no suministrado.

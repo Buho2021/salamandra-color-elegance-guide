@@ -1,21 +1,13 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import BrandHeader from "@/components/salamandra/BrandHeader";
+import BrandHero from "@/components/salamandra/BrandHero";
+import BrandLines from "@/components/salamandra/BrandLines";
+import BrandPillars from "@/components/salamandra/BrandPillars";
+import BrandTestimonials from "@/components/salamandra/BrandTestimonials";
+import BrandCTA from "@/components/salamandra/BrandCTA";
+import BrandFooter from "@/components/salamandra/BrandFooter";
 
 const Salamandra = () => (
-  <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center section-padding text-center">
-    <div className="container-narrow w-full">
-      <div role="img" aria-label="Salamandra" className="font-heading text-4xl sm:text-5xl font-semibold text-charcoal mb-12">
-        Salamandra
-      </div>
-      <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-medium text-balance max-w-3xl mx-auto mb-10">
-        Salamandra: moda consciente que respeta nuestro planeta
-      </h1>
-      <Button variant="hero" size="xl" className="max-w-full whitespace-normal h-auto min-h-14 px-6 py-4" asChild>
-        <Link to="/colores-que-comunican">Colores que Comunican <ArrowRight aria-hidden="true" /></Link>
-      </Button>
-    </div>
-  </main>
+  <div className="bg-cream text-charcoal min-h-screen"><BrandHeader /><main><BrandHero /><BrandLines /><BrandPillars /><BrandTestimonials /><BrandCTA /></main><BrandFooter /></div>
 );
 
 export default Salamandra;
