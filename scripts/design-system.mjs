@@ -7,14 +7,14 @@ export function readDesign() {
     if (!value) throw new Error(`Missing design block: ${name}`);
     return value;
   };
-  return { site: block('css', 'site-tokens'), quiz: block('css', 'quiz-styles'), theme: JSON.parse(block('json', 'tailwind-tokens')), buttons: JSON.parse(block('json', 'button-tokens')) };
+  return { site: block('css', 'site-tokens'), components: block('css', 'site-components'), quiz: block('css', 'quiz-styles'), theme: JSON.parse(block('json', 'tailwind-tokens')), buttons: JSON.parse(block('json', 'button-tokens')) };
 }
 export function syncDesign() {
   const design = readDesign();
   mkdirSync(new URL('src/styles/', root), { recursive: true });
   // Plain CSS also passes standalone CSS checks; site tokens do not need a Tailwind layer.
   const site = design.site.replace(/^@layer base \{\n/, '').replace(/\n\}\s*$/, '');
-  const output = { 'src/styles/design-tokens.css': `/* Generated from design.md. */\n${site}\n`, 'public/quiz-design.css': `/* Generated from design.md. */\n${design.quiz}\n`, 'src/styles/button-tokens.json': JSON.stringify(design.buttons, null, 2) + '\n' };
+  const output = { 'src/index.css': `/* Generated from design.md. */\n@import "./styles/design-tokens.css";\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n${design.components}\n`, 'src/styles/design-tokens.css': `/* Generated from design.md. */\n${site}\n`, 'public/quiz-design.css': `/* Generated from design.md. */\n${design.quiz}\n`, 'src/styles/button-tokens.json': JSON.stringify(design.buttons, null, 2) + '\n' };
   for (const [path, content] of Object.entries(output)) {
     let previous; try { previous = readFileSync(new URL(path, root), 'utf8'); } catch {}
     if (content !== previous) writeFileSync(new URL(path, root), content);
