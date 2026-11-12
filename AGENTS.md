@@ -1,4 +1,5 @@
 # Architecture rules
+- Deduplicate React and React DOM and pre-optimize core React/router/head dependencies in Vite to prevent mixed runtime instances after dependency updates.
 - Treat design.md as the single editable style source; the Vite design plugin generates shared CSS/button tokens and Tailwind reads its scales to prevent visual drift.
 - Keep the brand homepage and its shared navigation/footer separate from both membership pages; preserve public quiz/archive URLs and redirect legacy English entry to retain existing bookmarks.
 - Store brand destinations and business contact/order constraints in a typed shared module so homepage and upcoming pages use consistent navigation and values.
