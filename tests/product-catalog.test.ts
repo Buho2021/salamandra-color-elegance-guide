@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import { deepStrictEqual, strictEqual, throws, ok } from "node:assert";
+import { hoodies, sizes, quoteLink, hoodieLink, bagModels } from "../src/lib/product-catalog";
+const quote = { name: "Ana", company: "Empresa & Co", phone: "0990000000", material: "Cambrella", model: "Con tiras", quantity: 100, colors: 2, message: "Medida especial" };
+test("quotes reject 99 units and accept 100", () => { throws(() => quoteLink({ ...quote, quantity: 99 })); ok(quoteLink(quote).startsWith("https://wa.me/593987970263?text=")); });
+test("Mecha 1 costs 50 USD", () => { strictEqual(hoodies.find(h => h.name === "Mecha 1")?.price, 50); });
+test("Mecha 2 costs 50 USD", () => { strictEqual(hoodies.find(h => h.name === "Mecha 2")?.price, 50); });
+test("Colosal Titan costs 50 USD", () => { strictEqual(hoodies.find(h => h.name === "Colosal Titan")?.price, 50); });
+test("Toxic Shield costs 60 USD", () => { strictEqual(hoodies.find(h => h.name === "Toxic Shield")?.price, 60); });
+test("hoodies offer S M L XL and 2XL", () => { deepStrictEqual([...sizes], ["S", "M", "L", "XL", "2XL"]); throws(() => hoodieLink("Mecha 1", "XS")); });
+test("hoodie message includes chosen model and size", () => { strictEqual(new URL(hoodieLink("Toxic Shield", "2XL")).searchParams.get("text"), "Hola Salamandra, quiero pedir el hoodie Toxic Shield, talla 2XL."); });
+test("quote message includes all entered data", () => { const text = new URL(quoteLink(quote)).searchParams.get("text") || ""; for (const value of Object.values(quote)) ok(text.includes(String(value))); });
+test("shopping gusset model retains 35 by 40 by 15 cm", () => { strictEqual(bagModels.find(m => m.model === "Con fuelle para compras")?.size, "35×40×15 cm"); });
