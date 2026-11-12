@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import IndexEN from "./pages/IndexEN";
 import Salamandra from "./pages/Salamandra";
+import BrandUpcoming from "./pages/BrandUpcoming";
+import { upcomingPages } from "./lib/salamandra";
 import NotFound from "./pages/NotFound";
 import Quiz from "./pages/Quiz";
 import CapsuleArchive from "./pages/CapsuleArchive";
@@ -20,6 +22,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Salamandra />} />
+          {upcomingPages.map(page => <Route key={page.path} path={page.path} element={<BrandUpcoming title={page.label} />} />)}
           <Route path="/colores-que-comunican" element={<Index />} />
           <Route path="/en/colores-que-comunican" element={<IndexEN />} />
           <Route path="/en" element={<Navigate to="/en/colores-que-comunican" replace />} />
