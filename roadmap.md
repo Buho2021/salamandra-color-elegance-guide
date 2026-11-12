@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Fotos reales: optimizar e integrar las diez fotos recibidas; galería de bolsos, Upcycling, NiCe y ficha de chaqueta con precio pendiente; verificar móvil y escritorio.
+- [ ] Fotos reales pendientes: bolso-yute-tote, detalle-costura, detalle-serigrafia, bolso-cambrella-troquelado, bolso-cambrella-cordon, bolso-lienzo-cordon-yute, bolso-lienzo-navidad, chaqueta-salamandra-frente, chaqueta-salamandra-maniqui, chaqueta-salamandra-espalda, chaqueta-salamandra-detalle y taller-upcycling-1; requieren archivos del propietario.
 - [x] Fase 4: WhatsApp flotante con exclusiones, SEO de 18 rutas, imágenes sociales optimizadas, sitemap/robots para salamandra.ec, LocalBusiness y menú/pie móvil verificados; membresía y pagos intactos. Contacto no tiene hero: sin imagen social inventada.
 - [ ] Fase 4: vistas previas sociales específicas por ruta en rastreadores sin JavaScript requieren renderizado servidor y publicación; el sitio actual conserva metadatos estáticos de respaldo. Textos alternativos ingleses de la membresía se conservaron para respetar la prohibición de cambiar su contenido.
 - [x] Fase 3B: asesoría, eventos, Journal con tres borradores y contacto; formularios WhatsApp, paquetes, quiz y vistas móvil/escritorio verificados. Foto real de Nicole y confirmación de paquetes pendientes del propietario.
