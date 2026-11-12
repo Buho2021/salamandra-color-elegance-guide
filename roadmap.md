@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Fase 3A: catálogo de moda, bolsos y cotización WhatsApp, accesorios, hoodies con tallas y NiCe.
-- [ ] Fase 3A: verificar mínimos, precios, mensajes WhatsApp y vistas móvil/escritorio sin tocar membresía ni pagos.
+- [x] Fase 3A: catálogo de moda, bolsos y cotización WhatsApp, accesorios, hoodies con tallas y NiCe.
+- [x] Fase 3A: mínimos, precios, mensajes WhatsApp y vistas móvil/escritorio verificados; membresía y pagos intactos. Biografía de Nicole pendiente de contenido.
 - [x] Fase 2: portada Salamandra con menú móvil, foto editorial, cuatro líneas, pilares, testimonios de ejemplo, WhatsApp y pie.
 - [x] Fase 2: páginas Próximamente para destinos nuevos; navegación verificada en móvil/escritorio, membresía conservada.
 - [x] Documentar y centralizar los tokens actuales en design.md sin rediseñar.
