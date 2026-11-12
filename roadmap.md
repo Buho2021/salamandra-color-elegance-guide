@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Fotos reales: diez fotos optimizadas en WebP e integradas con textos alternativos españoles; galería oscura de bolsos, Upcycling, NiCe y ficha de chaqueta con precio pendiente y WhatsApp. Pruebas y vistas móvil/escritorio verificadas con archivos servidos en la prueba local; recuperación de foto CDN comprobada. Membresía y pagos intactos.
-- [ ] Integrar la segunda entrega de diez fotografías reales en inicio, bolsos y chaqueta; optimizar y verificar móvil y escritorio.
+- [x] Segunda entrega: diez fotografías reales optimizadas en WebP e integradas en inicio, bolsos y chaqueta, con textos alternativos españoles y vistas sociales actualizadas. Galerías y enlace WhatsApp verificados en móvil y escritorio; 16 pruebas aprobadas, membresía y pagos intactos.
 - [ ] Fotos reales pendientes: bolso-cambrella-troquelado, bolso-cambrella-cordon y taller-upcycling-1; requieren archivos del propietario.
 - [x] Fase 4: WhatsApp flotante con exclusiones, SEO de 18 rutas, imágenes sociales optimizadas, sitemap/robots para salamandra.ec, LocalBusiness y menú/pie móvil verificados; membresía y pagos intactos. Contacto no tiene hero: sin imagen social inventada.
 - [ ] Fase 4: vistas previas sociales específicas por ruta en rastreadores sin JavaScript requieren renderizado servidor y publicación; el sitio actual conserva metadatos estáticos de respaldo. Textos alternativos ingleses de la membresía se conservaron para respetar la prohibición de cambiar su contenido.
