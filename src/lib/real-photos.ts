@@ -8,6 +8,10 @@ import jute from "@/assets/real/mochila-yute.webp.asset.json";
 import linen from "@/assets/real/mochila-lienzo.webp.asset.json";
 import jutePouch from "@/assets/real/saquito-yute.webp.asset.json";
 import linenPouch from "@/assets/real/saquito-lienzo.webp.asset.json";
+import printingShare from "@/assets/real/taller-serigrafia-1-share.jpg.asset.json";
+import processShare from "@/assets/real/taller-serigrafia-2-share.jpg.asset.json";
+import dragShare from "@/assets/real/nice-drags-share.jpg.asset.json";
+export const realSharePhotos: Record<string, string> = { "/": printingShare.url, "/moda-consciente": processShare.url, "/moda-consciente/accesorios": processShare.url, "/nice": dragShare.url };
 export const realPhotos = {
  printing: { src: printing.url, alt: "Serigrafía artesanal de prendas en el taller de Salamandra", width: 1400, height: 1400 },
  process: { src: process.url, alt: "Impresión manual con una máquina de serigrafía en el taller de Salamandra", width: 1400, height: 933 },
