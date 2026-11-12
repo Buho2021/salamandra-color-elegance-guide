@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Documentar y centralizar los tokens actuales en design.md sin rediseñar.
+- [ ] Trasladar la membresía a /colores-que-comunican y /en/colores-que-comunican; conservar quiz, Hotmart y Pixel.
+- [ ] Crear y verificar portada temporal Salamandra, navegación y versiones móvil/escritorio.
 - [x] Sustituir referencias de stock por fotos propias del proyecto, quitar atribuciones del quiz, sincronizar y verificar sin publicar.
 - [x] Sustituir todas las siluetas del quiz por fotos de los looks correspondientes, sincronizar ambas versiones y verificar resultados.
 
