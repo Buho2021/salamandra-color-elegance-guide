@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Fase 4: WhatsApp flotante, SEO por ruta, imágenes sociales, sitemap/robots, LocalBusiness y revisión móvil; membresía y pagos intactos.
 - [x] Fase 3B: asesoría, eventos, Journal con tres borradores y contacto; formularios WhatsApp, paquetes, quiz y vistas móvil/escritorio verificados. Foto real de Nicole y confirmación de paquetes pendientes del propietario.
 - [x] Fase 3A: catálogo de moda, bolsos y cotización WhatsApp, accesorios, hoodies con tallas y NiCe.
 - [x] Fase 3A: mínimos, precios, mensajes WhatsApp y vistas móvil/escritorio verificados; membresía y pagos intactos. Biografía de Nicole pendiente de contenido.
