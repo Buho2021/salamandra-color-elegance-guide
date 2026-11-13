@@ -23,7 +23,7 @@ const PhotoGallery = ({ photos, label, variant = "studio", className }: Props) =
   return <>
     <ul aria-label={label} className={cn(variant === "mosaic" ? `${columns} gap-4` : "grid grid-cols-2 gap-4", className)}>
       {photos.map((photo, index) => <li key={photo.file} className={variant === "mosaic" ? "mb-4 break-inside-avoid" : undefined}>
-        <button type="button" onClick={() => setOpen(index)} aria-label={`Ampliar foto: ${photo.alt}`} className={cn("group block w-full overflow-hidden rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", variant === "studio" && "bg-overlay text-cream")}>
+        <button type="button" onClick={() => setOpen(index)} aria-label={`Ampliar foto: ${photo.alt}`} className={cn("group block h-full w-full overflow-hidden rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", variant === "studio" && "bg-overlay text-cream")}>
           <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className={cn("w-full transition-transform duration-500 group-hover:scale-105", variant === "studio" ? "aspect-square object-contain" : "h-auto object-cover")} />
           {variant === "studio" && photo.caption && <span className="block px-4 py-3 text-sm">{photo.caption}</span>}
         </button>
