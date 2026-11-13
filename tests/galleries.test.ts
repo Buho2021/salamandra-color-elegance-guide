@@ -27,7 +27,7 @@ test("the six photo batches fill every gallery that was waiting for photos", () 
   expect(galleryFor("clothes-coleccion")).toHaveLength(10);
   expect(galleryFor("clothes-disenos")).toHaveLength(10);
   expect(galleryFor("clothes-lifestyle")).toHaveLength(10);
-  expect(galleryFor("upcycling")).toHaveLength(12);
+  expect(galleryFor("upcycling")).toHaveLength(10);
   expect(galleryFor("altacostura").map(p => p.file)).toEqual(["altacostura-vestido-floral", "altacostura-vestido-mexicano"]);
   expect(galleryFor("llavero-futbol")).toHaveLength(0);
 });

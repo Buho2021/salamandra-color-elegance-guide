@@ -40,8 +40,6 @@ export const galleryPhotos: GalleryPhoto[] = [
   placed("bolso-yute-tote", realPhotos.juteTote, { caption: "Bolso tote" }),
   placed("mochila-yute", realPhotos.jute, { group: "bolso-yute", caption: "Mochila" }),
   placed("saquito-yute", realPhotos.jutePouch, { group: "bolso-yute", caption: "Saquito" }),
-  placed("taller-upcycling", realPhotos.upcyclingWorkshop, { group: "upcycling" }),
-  placed("taller-upcycling-2", realPhotos.upcycling, { group: "upcycling" }),
   ...batchPhotos.map(({ file, caption, ...photo }) => placed(file, photo, { caption })),
 ];
 
