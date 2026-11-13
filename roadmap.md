@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Logo oficial: isotipo café (32 px) + "Salamandra." Cormorant 500 #32241b en menú; isotipo crema + logotipo crema + línea "MODA CONSCIENTE · ECUADOR" en Outfit mayúsculas espaciadas en pie; favicon y apple-touch-icon café sobre crema #f9f7f1; imagen OG por defecto crema con isotipo y logotipo centrados.
-- [ ] Precio paquete Esencial de asesoría: 60 USD; Estratégico e Integral siguen "Por confirmar". Hoodies sin cambios.
+- [x] Logo oficial: isotipo café (32 px) + "Salamandra." Cormorant 500 #32241b en menú; isotipo crema + logotipo crema + línea "MODA CONSCIENTE · ECUADOR" en Outfit mayúsculas espaciadas en pie; favicon y apple-touch-icon café sobre crema #f9f7f1; imagen OG por defecto crema con isotipo y logotipo centrados.
+- [x] Precio paquete Esencial de asesoría: 60 USD; Estratégico e Integral siguen "Por confirmar". Hoodies sin cambios.
 - [x] Fotos reales: diez fotos optimizadas en WebP e integradas con textos alternativos españoles; galería oscura de bolsos, Upcycling, NiCe y ficha de chaqueta con precio pendiente y WhatsApp. Pruebas y vistas móvil/escritorio verificadas con archivos servidos en la prueba local; recuperación de foto CDN comprobada. Membresía y pagos intactos.
 - [x] Segunda entrega: diez fotografías reales optimizadas en WebP e integradas en inicio, bolsos y chaqueta, con textos alternativos españoles y vistas sociales actualizadas. Galerías y enlace WhatsApp verificados en móvil y escritorio; 16 pruebas aprobadas, membresía y pagos intactos.
 - [x] Tercera entrega: bolsos de cambrella (troquelado y cordón) y taller-upcycling integrados; isotipo oficial en menú (café) y pie (crema); variante musgo disponible en src/assets/brand.
