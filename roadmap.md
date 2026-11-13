@@ -37,3 +37,5 @@
 
 - [x] Precios de asesoría (60/135/300 USD), redes sociales oficiales y retiro de testimonios y biografía de ejemplo
 - [ ] Sustituir el enlace provisional de Facebook por la URL exacta de la página (espera la URL del propietario)
+
+- [ ] Lotes de fotos de galerías: lote 1 (clothes-coleccion), lote 2 (clothes-disenos), lote 3 (clothes-lifestyle) en Salamandra Clothes; verificar lightbox y móvil
