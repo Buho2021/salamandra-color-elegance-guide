@@ -1,4 +1,4 @@
-import HeaderEN from "@/components/en/HeaderEN";
+import MembershipLayout from "@/components/salamandra/MembershipLayout";
 import HeroSectionEN from "@/components/en/HeroSectionEN";
 import WhySectionEN from "@/components/en/WhySectionEN";
 import BenefitsSectionEN from "@/components/en/BenefitsSectionEN";
@@ -6,12 +6,10 @@ import ProductSectionEN from "@/components/en/ProductSectionEN";
 import TestimonialsSectionEN from "@/components/en/TestimonialsSectionEN";
 import PricingSectionEN from "@/components/en/PricingSectionEN";
 import FAQSectionEN from "@/components/en/FAQSectionEN";
-import FooterEN from "@/components/en/FooterEN";
 
 const IndexEN = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <HeaderEN />
+    <MembershipLayout locale="en">
       <main>
         <HeroSectionEN />
         <WhySectionEN />
@@ -21,8 +19,7 @@ const IndexEN = () => {
         <PricingSectionEN />
         <FAQSectionEN />
       </main>
-      <FooterEN />
-    </div>
+    </MembershipLayout>
   );
 };
 

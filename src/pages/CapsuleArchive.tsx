@@ -1,7 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import MembershipLayout from "@/components/salamandra/MembershipLayout";
 import MonthlyShowcaseSection from "@/components/MonthlyShowcaseSection";
 import { Button } from "@/components/ui/button";
 import { capsuleArchive } from "@/lib/capsule-archive";
@@ -15,8 +14,7 @@ const CapsuleArchive = () => {
   if (capsuleId && !edition) return <NotFound />;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <MembershipLayout>
       <main className="pt-28">
         <div className="container-narrow px-6">
           <Button variant="link" className="px-0" asChild>
@@ -51,8 +49,7 @@ const CapsuleArchive = () => {
           </section>
         )}
       </main>
-      <Footer />
-    </div>
+    </MembershipLayout>
   );
 };
 

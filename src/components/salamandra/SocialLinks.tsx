@@ -1,5 +1,5 @@
 import { Facebook, Instagram, type LucideProps } from "lucide-react";
-import { brandSocials } from "@/lib/salamandra";
+import { brandSocials, type BrandLocale } from "@/lib/salamandra";
 import { cn } from "@/lib/utils";
 
 /** Line TikTok mark drawn with the same stroke style as the lucide icons. */
@@ -12,15 +12,15 @@ const TikTok = ({ className, ...props }: LucideProps) => (
 
 const icons = { Instagram, Facebook, TikTok } as const;
 
-type Props = { className?: string; linkClassName?: string; showHandle?: boolean };
+type Props = { className?: string; linkClassName?: string; showHandle?: boolean; locale?: BrandLocale };
 
-const SocialLinks = ({ className, linkClassName, showHandle = false }: Props) => (
+const SocialLinks = ({ className, linkClassName, showHandle = false, locale = "es" }: Props) => (
   <ul className={cn("flex flex-wrap gap-5", className)}>
     {brandSocials.map(({ network, handle, url }) => {
       const Icon = icons[network];
       return (
         <li key={network}>
-          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${network} de Salamandra: ${handle} (se abre en una pestaña nueva)`} className={cn("inline-flex items-center gap-2 transition-colors", linkClassName)}>
+          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={locale === "en" ? `Salamandra on ${network}: ${handle} (opens in a new tab)` : `${network} de Salamandra: ${handle} (se abre en una pestaña nueva)`} className={cn("inline-flex items-center gap-2 transition-colors", linkClassName)}>
             <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{showHandle ? `${network} · ${handle}` : network}</span>
           </a>
