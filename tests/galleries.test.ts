@@ -1,0 +1,30 @@
+import { test, expect } from "bun:test";
+import { groupForFile, galleryFor, galleryPhotos } from "../src/lib/galleries";
+import { materials, bagModels, upcyclingQuoteLink, upcyclingServices, niceAppointmentLink } from "../src/lib/product-catalog";
+
+test("bag prefixes map to their material gallery", () => {
+  expect(groupForFile("bolso-cambrella-troquelado-3.jpg")).toBe("bolso-cambrella");
+  expect(groupForFile("bolso-lona-mochila.jpg")).toBe("bolso-lona");
+  expect(groupForFile("bolso-lienzo-cordon-yute.webp")).toBe("bolso-lienzo");
+  expect(groupForFile("bolso-yute-tote.png")).toBe("bolso-yute");
+});
+test("clothes, upcycling, keychain and couture prefixes map to their galleries", () => {
+  expect(groupForFile("clothes-coleccion-1.jpg")).toBe("clothes-coleccion");
+  expect(groupForFile("clothes-disenos-2.jpg")).toBe("clothes-disenos");
+  expect(groupForFile("clothes-lifestyle-3.jpg")).toBe("clothes-lifestyle");
+  expect(groupForFile("upcycling-4.jpg")).toBe("upcycling");
+  expect(groupForFile("llavero-futbol-1.jpg")).toBe("llavero-futbol");
+  expect(groupForFile("altacostura-1.jpg")).toBe("altacostura");
+  expect(groupForFile("foto-sin-prefijo.jpg")).toBeUndefined();
+});
+test("existing bag photos are relocated by material", () => {
+  expect(galleryFor("bolso-cambrella").map(p => p.file)).toEqual(["bolso-cambrella-troquelado", "bolso-cambrella-cordon"]);
+  expect(galleryFor("bolso-lona").map(p => p.file)).toEqual(["mochila-lona-estampada", "mochila-lona-estampada-2"]);
+  expect(galleryFor("bolso-lienzo").map(p => p.file)).toEqual(["bolso-lienzo-cordon-yute", "bolso-lienzo-navidad", "mochila-lienzo", "saquito-lienzo"]);
+  expect(galleryFor("bolso-yute").map(p => p.file)).toEqual(["bolso-yute-tote", "mochila-yute", "saquito-yute"]);
+});
+test("every gallery photo has Spanish alt text", () => { for (const p of galleryPhotos) expect(p.alt.length).toBeGreaterThan(10); });
+test("lona and lienzo are separate materials", () => { expect(materials.map(m => m.name)).toEqual(["Cambrella", "Lona", "Lienzo", "Yute"]); expect(bagModels.filter(m => m.material === "Lienzo").map(m => m.model)).toEqual(["Bolso promocional"]); });
+test("upcycling offers the four alternatives", () => { expect(upcyclingServices.map(s => s.name)).toEqual(["Parches y bordados", "Personalización con serigrafía", "Reconstrucción con retazos", "Rediseño de prendas que ya tienes"]); });
+test("upcycling quote opens WhatsApp with the chosen alternative", () => { const link = new URL(upcyclingQuoteLink("retazos")); expect(link.origin + link.pathname).toBe("https://wa.me/593987970263"); expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero cotizar un servicio de upcycling: Reconstrucción con retazos."); expect(() => upcyclingQuoteLink("otro")).toThrow(); });
+test("Alta Costura appointment opens WhatsApp", () => { expect(new URL(niceAppointmentLink()).searchParams.get("text")).toBe("Hola Salamandra, quiero agendar una cita de Alta Costura con NiCe."); });
