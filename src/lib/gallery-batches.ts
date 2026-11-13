@@ -56,8 +56,6 @@ import bolsoYuteMochilaEstampada from "@/assets/real/bolso-yute-mochila-estampad
 import bolsoYuteBotella from "@/assets/real/bolso-yute-botella.webp.asset.json";
 import bolsoYuteBotella2 from "@/assets/real/bolso-yute-botella-2.webp.asset.json";
 import bolsoYuteSaquito from "@/assets/real/bolso-yute-saquito.webp.asset.json";
-import altacosturaVestidoFloral from "@/assets/real/altacostura-vestido-floral.webp.asset.json";
-import altacosturaVestidoMexicano from "@/assets/real/altacostura-vestido-mexicano.webp.asset.json";
 import llaveroFutbol1 from "@/assets/real/llavero-futbol-1.webp.asset.json";
 import llaveroFutbol2 from "@/assets/real/llavero-futbol-2.webp.asset.json";
 import llaveroFutbol3 from "@/assets/real/llavero-futbol-3.webp.asset.json";
@@ -139,8 +137,6 @@ export const batchPhotos: BatchPhoto[] = [
   { file: "bolso-yute-botella", src: bolsoYuteBotella.url, alt: "Funda de yute para botella con cordón y la palabra Isaca estampada", width: 1080, height: 1080, caption: "Funda para botella" },
   { file: "bolso-yute-botella-2", src: bolsoYuteBotella2.url, alt: "Funda de yute para botella con cordón negro, sin estampar", width: 1080, height: 1080, caption: "Funda para botella lisa" },
   { file: "bolso-yute-saquito", src: bolsoYuteSaquito.url, alt: "Saquito de yute natural sin estampar, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito liso" },
-  { file: "altacostura-vestido-floral", src: altacosturaVestidoFloral.url, alt: "Vestido de gala largo negro con flores rosadas y cuello halter, en un jardín tropical", width: 851, height: 1200, caption: "Vestido floral" },
-  { file: "altacostura-vestido-mexicano", src: altacosturaVestidoMexicano.url, alt: "Vestido de gala negro con bordado floral de colores y falda amplia de tul dorado", width: 236, height: 236, caption: "Vestido bordado" },
   { file: "llavero-futbol-1", src: llaveroFutbol1.url, alt: "Colección de llaveros de fútbol en cajas de regalo: Barcelona, Emelec, Aucas, Independiente del Valle, Liga de Quito y El Nacional", width: 1200, height: 900, caption: "Colección en cajas de regalo" },
   { file: "llavero-futbol-2", src: llaveroFutbol2.url, alt: "Llavero de tela sublimada de Independiente del Valle con franjas azules y negras y tres estrellas", width: 900, height: 1200, caption: "Independiente del Valle" },
   { file: "llavero-futbol-3", src: llaveroFutbol3.url, alt: "Llavero de tela sublimada de Emelec en azul con el escudo del club y mosquetón plateado", width: 900, height: 1200, caption: "Emelec" },

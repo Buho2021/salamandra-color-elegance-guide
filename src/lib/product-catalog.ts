@@ -56,3 +56,7 @@ export function upcyclingQuoteLink(serviceId: string) {
   return whatsappLink(`Hola Salamandra, quiero cotizar un servicio de upcycling: ${service.name}.`);
 }
 export function niceAppointmentLink() { return whatsappLink("Hola Salamandra, quiero agendar una cita de Alta Costura con NiCe."); }
+export const niceDesignLines = ["Alta Costura", "Alta Costura Infantil", "DRAGs"] as const;
+export type NiceDesignLine = typeof niceDesignLines[number];
+/** Botón "Agenda tu diseño a medida" de las galerías de NiCe. */
+export function niceDesignLink(line: NiceDesignLine) { return whatsappLink(`Hola Salamandra, quiero agendar un diseño a medida de ${line} con NiCe.`); }
