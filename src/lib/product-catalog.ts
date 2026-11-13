@@ -28,6 +28,11 @@ export const hoodies = [
 ] as const;
 export function whatsappLink(message: string) { return `${brandContact.whatsapp}?text=${encodeURIComponent(message)}`; }
 export const salamandraJacket = { name: "Chaqueta Salamandra Clothes", price: "Por confirmar" } as const;
+export const keychainLines = [
+  { id: "deportivos", name: "Deportivos", group: "llavero-futbol", text: "Para hinchas del fútbol ecuatoriano: IDV, Emelec, Liga, Aucas y Barcelona, también en caja de regalo." },
+  { id: "rockeros", name: "Rockeros", group: "llavero-rock", text: "Llaveros de tela sublimada con tus bandas favoritas, con sticker a juego y caja kraft lista para regalar." },
+] as const;
+export function keychainLink(line: string) { return whatsappLink(`Hola Salamandra, quiero pedir llaveros ${line.toLowerCase()}.`); }
 export function jacketLink() { return whatsappLink(`Hola Salamandra, quiero pedir la ${salamandraJacket.name}. Quisiera confirmar el precio y la disponibilidad.`); }
 export type BagQuote = { name: string; company: string; phone: string; material: string; model: string; quantity: number; colors: number; message: string };
 export function quoteLink(data: BagQuote) {

@@ -1,6 +1,6 @@
 import { test, expect } from "bun:test";
 import { groupForFile, galleryFor, galleryPhotos } from "../src/lib/galleries";
-import { materials, bagModels, upcyclingQuoteLink, upcyclingServices, niceAppointmentLink } from "../src/lib/product-catalog";
+import { keychainLines, keychainLink, materials, bagModels, upcyclingQuoteLink, upcyclingServices, niceAppointmentLink } from "../src/lib/product-catalog";
 
 test("bag prefixes map to their material gallery", () => {
   expect(groupForFile("bolso-cambrella-troquelado-3.jpg")).toBe("bolso-cambrella");
@@ -14,6 +14,7 @@ test("clothes, upcycling, keychain and couture prefixes map to their galleries",
   expect(groupForFile("clothes-lifestyle-3.jpg")).toBe("clothes-lifestyle");
   expect(groupForFile("upcycling-4.jpg")).toBe("upcycling");
   expect(groupForFile("llavero-futbol-1.jpg")).toBe("llavero-futbol");
+  expect(groupForFile("llavero-rock-6.jpg")).toBe("llavero-rock");
   expect(groupForFile("altacostura-1.jpg")).toBe("altacostura");
   expect(groupForFile("foto-sin-prefijo.jpg")).toBeUndefined();
 });
@@ -40,3 +41,9 @@ test("lona and lienzo are separate materials", () => { expect(materials.map(m =>
 test("upcycling offers the four alternatives", () => { expect(upcyclingServices.map(s => s.name)).toEqual(["Parches y bordados", "Personalización con serigrafía", "Reconstrucción con retazos", "Rediseño de prendas que ya tienes"]); });
 test("upcycling quote opens WhatsApp with the chosen alternative", () => { const link = new URL(upcyclingQuoteLink("retazos")); expect(link.origin + link.pathname).toBe("https://wa.me/593987970263"); expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero cotizar un servicio de upcycling: Reconstrucción con retazos."); expect(() => upcyclingQuoteLink("otro")).toThrow(); });
 test("Alta Costura appointment opens WhatsApp", () => { expect(new URL(niceAppointmentLink()).searchParams.get("text")).toBe("Hola Salamandra, quiero agendar una cita de Alta Costura con NiCe."); });
+test("keychain lines are Deportivos and Rockeros, each ordered through WhatsApp", () => {
+  expect(keychainLines.map(l => [l.name, l.group])).toEqual([["Deportivos", "llavero-futbol"], ["Rockeros", "llavero-rock"]]);
+  const link = new URL(keychainLink("Rockeros"));
+  expect(link.origin + link.pathname).toBe("https://wa.me/593987970263");
+  expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero pedir llaveros rockeros.");
+});
