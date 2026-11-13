@@ -38,4 +38,4 @@
 - [x] Precios de asesoría (60/135/300 USD), redes sociales oficiales y retiro de testimonios y biografía de ejemplo
 - [ ] Sustituir el enlace provisional de Facebook por la URL exacta de la página (espera la URL del propietario)
 
-- [ ] Lotes de fotos de galerías: lote 1 (clothes-coleccion), 2 (clothes-disenos), 3 (clothes-lifestyle), 4 (upcycling), 5 (bolsos por material); verificar lightbox y móvil
+- [ ] Lotes de fotos de galerías: lote 1 (clothes-coleccion), 2 (clothes-disenos), 3 (clothes-lifestyle), 4 (upcycling), 5 (bolsos por material), 6 (bolsos + altacostura en /nice); verificar lightbox y móvil
