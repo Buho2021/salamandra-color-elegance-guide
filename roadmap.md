@@ -31,3 +31,6 @@
 - [x] Eliminar testimonios ficticios.
 - [x] Reescribir preguntas frecuentes.
 - [x] Verificar escritorio, móvil y enlaces.
+
+- [x] Precios de asesoría (60/135/300 USD), redes sociales oficiales y retiro de testimonios y biografía de ejemplo
+- [ ] Sustituir el enlace provisional de Facebook por la URL exacta de la página (espera la URL del propietario)
