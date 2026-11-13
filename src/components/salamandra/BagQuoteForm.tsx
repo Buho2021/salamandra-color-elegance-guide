@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { bagModels, quoteLink } from "@/lib/product-catalog";
+import { bagModels, materials, quoteLink } from "@/lib/product-catalog";
 import { corporateBags } from "@/lib/salamandra";
 
 const fieldClass = "w-full rounded-md border border-input bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
@@ -20,7 +20,7 @@ const BagQuoteForm = () => {
     <label className="text-sm space-y-2"><span className="block">Nombre</span><input className={fieldClass} name="name" required maxLength={100} autoComplete="name" /></label>
     <label className="text-sm space-y-2"><span className="block">Empresa</span><input className={fieldClass} name="company" required maxLength={120} autoComplete="organization" /></label>
     <label className="text-sm space-y-2"><span className="block">Teléfono</span><input className={fieldClass} name="phone" type="tel" required maxLength={30} autoComplete="tel" /></label>
-    <label className="text-sm space-y-2" htmlFor="quote-material"><span className="block">Material</span><select id="quote-material" aria-label="Material" className={fieldClass} name="material" value={material} onChange={e => setMaterial(e.target.value)}>{["Cambrella", "Lona", "Lienzo", "Yute"].map(m => <option key={m}>{m}</option>)}</select></label>
+    <label className="text-sm space-y-2" htmlFor="quote-material"><span className="block">Material</span><select id="quote-material" aria-label="Material" className={fieldClass} name="material" value={material} onChange={e => setMaterial(e.target.value)}>{materials.map(m => <option key={m.id}>{m.name}</option>)}</select></label>
     <label className="text-sm space-y-2" htmlFor="quote-model"><span className="block">Modelo</span><select id="quote-model" aria-label="Modelo" className={fieldClass} name="model" key={material} required>{models.map(m => <option key={m.model}>{m.model}</option>)}</select></label>
     <label className="text-sm space-y-2"><span className="block">Cantidad (mínimo 100)</span><input className={fieldClass} name="quantity" type="number" min={corporateBags.minimumUnits} step={1} defaultValue={100} required /></label>
     <label className="text-sm space-y-2"><span className="block">Número de colores de impresión</span><input className={fieldClass} name="colors" type="number" min={1} step={1} defaultValue={1} required /></label>
