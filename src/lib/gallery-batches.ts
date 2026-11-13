@@ -58,6 +58,22 @@ import bolsoYuteBotella2 from "@/assets/real/bolso-yute-botella-2.webp.asset.jso
 import bolsoYuteSaquito from "@/assets/real/bolso-yute-saquito.webp.asset.json";
 import altacosturaVestidoFloral from "@/assets/real/altacostura-vestido-floral.webp.asset.json";
 import altacosturaVestidoMexicano from "@/assets/real/altacostura-vestido-mexicano.webp.asset.json";
+import llaveroFutbol1 from "@/assets/real/llavero-futbol-1.webp.asset.json";
+import llaveroFutbol2 from "@/assets/real/llavero-futbol-2.webp.asset.json";
+import llaveroFutbol3 from "@/assets/real/llavero-futbol-3.webp.asset.json";
+import llaveroFutbol4 from "@/assets/real/llavero-futbol-4.webp.asset.json";
+import llaveroFutbol5 from "@/assets/real/llavero-futbol-5.webp.asset.json";
+import llaveroFutbol6 from "@/assets/real/llavero-futbol-6.webp.asset.json";
+import llaveroFutbol7 from "@/assets/real/llavero-futbol-7.webp.asset.json";
+import llaveroFutbol8 from "@/assets/real/llavero-futbol-8.webp.asset.json";
+import llaveroFutbol9 from "@/assets/real/llavero-futbol-9.webp.asset.json";
+import llaveroFutbol10 from "@/assets/real/llavero-futbol-10.webp.asset.json";
+import llaveroRock1 from "@/assets/real/llavero-rock-1.webp.asset.json";
+import llaveroRock2 from "@/assets/real/llavero-rock-2.webp.asset.json";
+import llaveroRock3 from "@/assets/real/llavero-rock-3.webp.asset.json";
+import llaveroRock4 from "@/assets/real/llavero-rock-4.webp.asset.json";
+import llaveroRock5 from "@/assets/real/llavero-rock-5.webp.asset.json";
+import llaveroRock6 from "@/assets/real/llavero-rock-6.webp.asset.json";
 
 /**
  * Lotes de fotos propias enviadas para las galerías. El grupo se asigna por el prefijo del nombre
@@ -125,4 +141,20 @@ export const batchPhotos: BatchPhoto[] = [
   { file: "bolso-yute-saquito", src: bolsoYuteSaquito.url, alt: "Saquito de yute natural sin estampar, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito liso" },
   { file: "altacostura-vestido-floral", src: altacosturaVestidoFloral.url, alt: "Vestido de gala largo negro con flores rosadas y cuello halter, en un jardín tropical", width: 851, height: 1200, caption: "Vestido floral" },
   { file: "altacostura-vestido-mexicano", src: altacosturaVestidoMexicano.url, alt: "Vestido de gala negro con bordado floral de colores y falda amplia de tul dorado", width: 236, height: 236, caption: "Vestido bordado" },
+  { file: "llavero-futbol-1", src: llaveroFutbol1.url, alt: "Colección de llaveros de fútbol en cajas de regalo: Barcelona, Emelec, Aucas, Independiente del Valle, Liga de Quito y El Nacional", width: 1200, height: 900, caption: "Colección en cajas de regalo" },
+  { file: "llavero-futbol-2", src: llaveroFutbol2.url, alt: "Llavero de tela sublimada de Independiente del Valle con franjas azules y negras y tres estrellas", width: 900, height: 1200, caption: "Independiente del Valle" },
+  { file: "llavero-futbol-3", src: llaveroFutbol3.url, alt: "Llavero de tela sublimada de Emelec en azul con el escudo del club y mosquetón plateado", width: 900, height: 1200, caption: "Emelec" },
+  { file: "llavero-futbol-4", src: llaveroFutbol4.url, alt: "Llavero de tela sublimada blanco de Liga de Quito con corona, cinco estrellas y escudo", width: 900, height: 1200, caption: "Liga de Quito" },
+  { file: "llavero-futbol-5", src: llaveroFutbol5.url, alt: "Llavero de tela sublimada de Aucas en amarillo y rojo junto a su sticker a juego", width: 900, height: 1200, caption: "Aucas con sticker" },
+  { file: "llavero-futbol-6", src: llaveroFutbol6.url, alt: "Llavero de tela sublimada de Barcelona Sporting Club en amarillo con el escudo del club", width: 1200, height: 900, caption: "Barcelona" },
+  { file: "llavero-futbol-7", src: llaveroFutbol7.url, alt: "Llavero de Emelec en caja negra de regalo con stickers a juego", width: 900, height: 1200, caption: "Emelec en caja de regalo" },
+  { file: "llavero-futbol-8", src: llaveroFutbol8.url, alt: "Llavero de Independiente del Valle en caja kraft con stickers y tarjeta del escudo", width: 1200, height: 900, caption: "Independiente del Valle en caja kraft" },
+  { file: "llavero-futbol-9", src: llaveroFutbol9.url, alt: "Llavero de Barcelona Sporting Club en caja negra de regalo con stickers del club", width: 1200, height: 900, caption: "Barcelona en caja de regalo" },
+  { file: "llavero-futbol-10", src: llaveroFutbol10.url, alt: "Llavero de Liga de Quito en caja blanca de regalo con stickers y tarjeta del escudo", width: 900, height: 1200, caption: "Liga de Quito en caja de regalo" },
+  { file: "llavero-rock-1", src: llaveroRock1.url, alt: "Llavero de tela sublimada de Metallica con una figura encapuchada y su sticker a juego", width: 900, height: 1200, caption: "Metallica" },
+  { file: "llavero-rock-2", src: llaveroRock2.url, alt: "Llavero de tela sublimada de AC/DC con una guitarra en llamas y su sticker a juego", width: 900, height: 1200, caption: "AC/DC guitarra en llamas" },
+  { file: "llavero-rock-3", src: llaveroRock3.url, alt: "Llavero de tela sublimada de AC/DC con ilustración de una chica rockera y su sticker a juego", width: 900, height: 1200, caption: "AC/DC chica rockera" },
+  { file: "llavero-rock-4", src: llaveroRock4.url, alt: "Llaveros de AC/DC y Rolling Stones en cajas kraft con ventana, listos para regalar", width: 900, height: 1200, caption: "En caja kraft" },
+  { file: "llavero-rock-5", src: llaveroRock5.url, alt: "Llavero de tela sublimada de Guns N' Roses con dos stickers a juego", width: 1200, height: 900, caption: "Guns N' Roses" },
+  { file: "llavero-rock-6", src: llaveroRock6.url, alt: "Stickers de bandas de rock como AC/DC, Bon Jovi, Guns N' Roses, Rolling Stones y Metallica", width: 900, height: 1200, caption: "Stickers de bandas" },
 ];
