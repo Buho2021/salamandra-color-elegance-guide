@@ -23,6 +23,10 @@ import juteTote from "@/assets/real/bolso-yute-tote.webp.asset.json";
 import linenCord from "@/assets/real/bolso-lienzo-cordon-yute.webp.asset.json";
 import printingDetailShare from "@/assets/real/detalle-serigrafia-share.jpg.asset.json";
 import jacketShare from "@/assets/real/chaqueta-salamandra-frente-share.jpg.asset.json";
+import cambrellaDieCut from "@/assets/real/bolso-cambrella-troquelado.webp.asset.json";
+import cambrellaCord from "@/assets/real/bolso-cambrella-cordon.webp.asset.json";
+import upcyclingWorkshop from "@/assets/real/taller-upcycling.webp.asset.json";
+import upcyclingShare from "@/assets/real/taller-upcycling-share.jpg.asset.json";
 export const realSharePhotos: Record<string, string> = { "/": printingShare.url, "/moda-consciente": processShare.url, "/moda-consciente/accesorios": processShare.url, "/nice": dragShare.url, "/moda-consciente/bolsos-empresas": printingDetailShare.url, "/moda-consciente/salamandra-clothes": jacketShare.url };
 export const realPhotos = {
  printing: { src: printing.url, alt: "Serigrafía artesanal de prendas en el taller de Salamandra", width: 1400, height: 1400 },
@@ -45,4 +49,7 @@ export const realPhotos = {
  christmasBag: { src: christmasBag.url, alt: "Bolso de lienzo con estampado navideño y cierre de cordón sobre fondo negro", width: 1080, height: 1080 },
  juteTote: { src: juteTote.url, alt: "Bolso tote de yute natural con asas largas sobre fondo negro", width: 1080, height: 1080 },
  linenCord: { src: linenCord.url, alt: "Bolso de lienzo claro con cierre de cordón de yute sobre fondo negro", width: 1080, height: 1080 },
+ cambrellaDieCut: { src: cambrellaDieCut.url, alt: "Bolso de cambrella verde con asa troquelada sobre fondo negro", width: 1080, height: 1080 },
+ cambrellaCord: { src: cambrellaCord.url, alt: "Bolso de cambrella naranja con cierre de cordón sobre fondo negro", width: 1400, height: 933 },
+ upcyclingWorkshop: { src: upcyclingWorkshop.url, alt: "Corte manual de una prenda blanca durante un proceso de upcycling en el taller de Salamandra", width: 933, height: 1400 },
 } as const;
