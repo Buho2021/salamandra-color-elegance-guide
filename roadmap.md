@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Reestructura de galerías: bolsos por material (Cambrella, Lona, Lienzo, Yute) sin tabla; galerías de Salamandra Clothes en pestañas; Upcycling colorido con 4 alternativas y WhatsApp (Clothes y /moda-consciente); galería Deportivos oculta sin fotos; Alta Costura en /nice con cita por WhatsApp; lightbox en todas las galerías.
+- [ ] Integrar los 6 lotes de fotos por prefijo (espera las fotos del propietario)
 - [x] Navegación unificada: encabezado y pie Salamandra en membresía (ES/EN), quiz y archivo; barra "Colores que Comunican" con Quiz gratis y membresía (destinos originales); enlace de regreso en el quiz; menú en inglés en /en; WhatsApp flotante oculto en membresía, quiz y archivo.
 - [x] Logo oficial: isotipo café (32 px) + "Salamandra." Cormorant 500 #32241b en menú; isotipo crema + logotipo crema + línea "MODA CONSCIENTE · ECUADOR" en Outfit mayúsculas espaciadas en pie; favicon y apple-touch-icon café sobre crema #f9f7f1; imagen OG por defecto crema con isotipo y logotipo centrados.
 - [x] Precio paquete Esencial de asesoría: 60 USD; Estratégico e Integral siguen "Por confirmar". Hoodies sin cambios.

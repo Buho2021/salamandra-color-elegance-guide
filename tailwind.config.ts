@@ -75,6 +75,11 @@ export default {
         cream: "hsl(var(--cream))",
         charcoal: "hsl(var(--charcoal))",
         taupe: "hsl(var(--taupe))",
+        upcycling: {
+          fuchsia: "hsl(var(--upcycling-fuchsia))",
+          neon: "hsl(var(--upcycling-neon))",
+          turquoise: "hsl(var(--upcycling-turquoise))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
