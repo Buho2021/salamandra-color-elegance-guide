@@ -41,3 +41,5 @@
 - [x] Lotes de fotos de galerías: lote 1 (clothes-coleccion), 2 (clothes-disenos), 3 (clothes-lifestyle), 4 (upcycling), 5 (bolsos por material), 6 (bolsos + altacostura en /nice); verificar lightbox y móvil
 
 - [ ] Llaveros: galería Deportivos (llavero-futbol-1..10, foto 1 como principal) y nueva galería Rockeros (llavero-rock-1..6) con CTA "Pide el tuyo"; espera lotes 7 y 8
+
+- [ ] NiCe lotes 9 y 10: altacostura-1..8 en Alta Costura (altacostura-4 portada; quitar vestido-floral y vestido-mexicano), altacostura-taller-1..2 en "Del taller a la pasarela", altacostura-infantil-1..4 en "Alta Costura Infantil", drag-1..2 en DRAGs; CTA "Agenda tu diseño a medida"; espera lotes 9 y 10
