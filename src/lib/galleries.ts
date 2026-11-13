@@ -1,4 +1,5 @@
 import { realPhotos } from "./real-photos";
+import { batchPhotos } from "./gallery-batches";
 
 /**
  * Regla de ubicación: cada foto nueva se coloca según el prefijo de su nombre de archivo.
@@ -41,6 +42,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   placed("saquito-yute", realPhotos.jutePouch, { group: "bolso-yute", caption: "Saquito" }),
   placed("taller-upcycling", realPhotos.upcyclingWorkshop, { group: "upcycling" }),
   placed("taller-upcycling-2", realPhotos.upcycling, { group: "upcycling" }),
+  ...batchPhotos.map(({ file, caption, ...photo }) => placed(file, photo, { caption })),
 ];
 
 export function galleryFor(group: GalleryGroup) {

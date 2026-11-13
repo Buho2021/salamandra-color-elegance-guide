@@ -18,18 +18,20 @@ const accents = [
 /** Sección Upcycling: única zona del sitio con acentos vivos. */
 const UpcyclingFeature = ({ showClothesLink = false }: { showClothesLink?: boolean }) => {
   const [service, setService] = useState<string>(upcyclingServices[0].id);
-  const photos = galleryFor("upcycling");
+  const allPhotos = galleryFor("upcycling");
+  // En el bloque destacado de Moda consciente se muestra una selección; la galería completa vive en Salamandra Clothes.
+  const photos = showClothesLink ? allPhotos.slice(0, 6) : allPhotos;
   return <section id="upcycling" aria-labelledby="upcycling-title" className="relative overflow-hidden bg-overlay text-cream scroll-mt-20">
     <div aria-hidden="true" className="flex h-2"><span className="flex-1 bg-upcycling-fuchsia" /><span className="flex-1 bg-upcycling-neon" /><span className="flex-1 bg-upcycling-turquoise" /></div>
     <div className="section-padding"><div className="max-w-7xl mx-auto">
-      <div className="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
+      <div>
+        <div className="max-w-3xl">
           <p className="text-xs uppercase tracking-widest text-upcycling-neon mb-6">Upcycling · Hecho a mano en Ecuador</p>
           <h2 id="upcycling-title" className="font-heading text-5xl sm:text-6xl lg:text-7xl italic tracking-normal leading-none">Alarga la vida de <span className="text-upcycling-fuchsia">cada</span> <span className="text-upcycling-turquoise">prenda</span></h2>
           <p className="text-cream/80 text-lg leading-relaxed mt-8 max-w-lg">En nuestro taller cortamos, estampamos, bordamos y reconstruimos a mano. Cada pieza recupera su valor con una historia nueva.</p>
           {showClothesLink && <Button variant="link" className="px-0 mt-6 text-cream" asChild><Link to="/moda-consciente/salamandra-clothes">Conoce Salamandra Clothes<ArrowUpRight /></Link></Button>}
         </div>
-        <PhotoGallery photos={photos} label="Fotos del taller de upcycling" variant="mosaic" />
+        <PhotoGallery photos={photos} label="Fotos del taller de upcycling" variant="mosaic" className="mt-12 lg:columns-4" />
       </div>
       <div className="mt-20">
         <h3 className="font-heading text-4xl sm:text-5xl italic tracking-normal mb-3">Dale otra vida a tu prenda</h3>
