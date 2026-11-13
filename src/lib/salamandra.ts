@@ -19,3 +19,9 @@ export const upcomingPages = [
   ...brandNavigation,
   { label: "Bolsos para empresas", path: corporateBags.path },
 ] as const;
+export const brandSocials = [
+  { network: "Instagram", handle: "@salamandra.ecu", url: "https://www.instagram.com/salamandra.ecu/" },
+  { network: "TikTok", handle: "@salamandraecu", url: "https://www.tiktok.com/@salamandraecu" },
+  // TODO: reemplazar este enlace provisional de búsqueda por la URL exacta de la página de Facebook "Salamandra Ec Eco Sustentable".
+  { network: "Facebook", handle: "Salamandra Ec Eco Sustentable", url: "https://www.facebook.com/search/top?q=Salamandra%20Ec%20Eco%20Sustentable" },
+] as const;

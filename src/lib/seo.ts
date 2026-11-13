@@ -1,3 +1,4 @@
+import { brandSocials } from './salamandra';
 export const siteUrl = 'https://www.salamandra.ec';
 export const pageMetadata: Record<string, { title: string; description: string; image?: string; article?: boolean }> = {
  '/': { title: 'Inicio', description: 'Moda consciente hecha en Ecuador: bolsos ecológicos, ropa upcycling, asesoría de color, diseños NiCe y eventos de moda y cultura.', image: 'inicio' },
@@ -21,4 +22,4 @@ export const pageMetadata: Record<string, { title: string; description: string; 
 };
 export function normalizedPath(path: string) { return path.replace(/\/+$/, '') || '/'; }
 export function showFloatingWhatsapp(path: string) { return !/^\/(?:en\/)?colores-que-comunican(?:\/|$)/.test(normalizedPath(path)); }
-export const localBusiness = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Salamandra', url: siteUrl, telephone: ['0987970263', '0998135903'], address: { '@type': 'PostalAddress', addressCountry: 'EC' }, areaServed: { '@type': 'Country', name: 'Ecuador' } };
+export const localBusiness = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Salamandra', url: siteUrl, telephone: ['0987970263', '0998135903'], address: { '@type': 'PostalAddress', addressCountry: 'EC' }, areaServed: { '@type': 'Country', name: 'Ecuador' }, sameAs: brandSocials.map(s => s.url) };
