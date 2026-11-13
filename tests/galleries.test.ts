@@ -30,7 +30,6 @@ test("the six photo batches fill every gallery that was waiting for photos", () 
   expect(galleryFor("clothes-lifestyle")).toHaveLength(10);
   expect(galleryFor("upcycling")).toHaveLength(10);
   expect(galleryFor("altacostura").map(p => p.file)).toEqual(["altacostura-vestido-floral", "altacostura-vestido-mexicano"]);
-  expect(galleryFor("llavero-futbol")).toHaveLength(0);
 });
 test("every batch photo lands in the gallery its file prefix names", () => {
   for (const p of galleryPhotos.filter(p => groupForFile(p.file))) expect(p.group).toBe(groupForFile(p.file)!);
@@ -46,4 +45,10 @@ test("keychain lines are Deportivos and Rockeros, each ordered through WhatsApp"
   const link = new URL(keychainLink("Rockeros"));
   expect(link.origin + link.pathname).toBe("https://wa.me/593987970263");
   expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero pedir llaveros rockeros.");
+});
+test("lots 7 and 8 fill Deportivos (boxed collection first) and Rockeros", () => {
+  const futbol = galleryFor("llavero-futbol").map(p => p.file);
+  expect(futbol).toHaveLength(10);
+  expect(futbol[0]).toBe("llavero-futbol-1");
+  expect(galleryFor("llavero-rock").map(p => p.file)).toEqual(["llavero-rock-1", "llavero-rock-2", "llavero-rock-3", "llavero-rock-4", "llavero-rock-5", "llavero-rock-6"]);
 });
