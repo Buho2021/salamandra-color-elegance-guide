@@ -13,4 +13,4 @@
 - Keep available capsule editions and their assets in one typed catalog shared by the home showcase and public archive, so piece details and sample eligibility cannot drift between views.
 - Load editorial fonts through the shared idempotent hook on each editorial view, so direct archive visits retain the same typography as the home.
 - Select quiz result photos by season and the existing outfit color indices; share weekend assets for identical combinations so photography stays aligned with recommendation logic.
-- Place gallery photos through the typed gallery catalog, whose filename-prefix rule assigns each photo to its page gallery; galleries open a shared lightbox and render nothing when empty, so new batches only need catalog entries.
+- Place gallery photos through the typed gallery catalog (owner batches listed in their own typed batch module), whose filename-prefix rule assigns each photo to its page gallery; galleries open a shared lightbox and render nothing when empty, so new batches only need catalog entries.

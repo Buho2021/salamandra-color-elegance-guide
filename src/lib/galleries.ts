@@ -1,15 +1,16 @@
 import { realPhotos } from "./real-photos";
+import { batchPhotos } from "./gallery-batches";
 
 /**
  * Regla de ubicación: cada foto nueva se coloca según el prefijo de su nombre de archivo.
  * bolso-cambrella-*, bolso-lona-*, bolso-lienzo-*, bolso-yute-* → bloques de material en /moda-consciente/bolsos-empresas
  * clothes-coleccion-*, clothes-disenos-*, clothes-lifestyle-* → galerías de /moda-consciente/salamandra-clothes
- * upcycling-* → mosaico Upcycling · llavero-futbol-* → Deportivos en /moda-consciente/accesorios · altacostura-* → Alta Costura en /nice
+ * upcycling-* → mosaico Upcycling · llavero-futbol-* → Deportivos y llavero-rock-* → Rockeros en /moda-consciente/accesorios · altacostura-* → Alta Costura en /nice
  */
 export const galleryGroups = [
   "bolso-cambrella", "bolso-lona", "bolso-lienzo", "bolso-yute",
   "clothes-coleccion", "clothes-disenos", "clothes-lifestyle",
-  "upcycling", "llavero-futbol", "altacostura",
+  "upcycling", "llavero-futbol", "llavero-rock", "altacostura",
 ] as const;
 export type GalleryGroup = typeof galleryGroups[number];
 export type GalleryPhoto = { file: string; group: GalleryGroup; src: string; alt: string; width: number; height: number; caption?: string };
@@ -39,8 +40,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   placed("bolso-yute-tote", realPhotos.juteTote, { caption: "Bolso tote" }),
   placed("mochila-yute", realPhotos.jute, { group: "bolso-yute", caption: "Mochila" }),
   placed("saquito-yute", realPhotos.jutePouch, { group: "bolso-yute", caption: "Saquito" }),
-  placed("taller-upcycling", realPhotos.upcyclingWorkshop, { group: "upcycling" }),
-  placed("taller-upcycling-2", realPhotos.upcycling, { group: "upcycling" }),
+  ...batchPhotos.map(({ file, caption, ...photo }) => placed(file, photo, { caption })),
 ];
 
 export function galleryFor(group: GalleryGroup) {

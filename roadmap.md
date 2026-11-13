@@ -37,3 +37,7 @@
 
 - [x] Precios de asesoría (60/135/300 USD), redes sociales oficiales y retiro de testimonios y biografía de ejemplo
 - [ ] Sustituir el enlace provisional de Facebook por la URL exacta de la página (espera la URL del propietario)
+
+- [x] Lotes de fotos de galerías: lote 1 (clothes-coleccion), 2 (clothes-disenos), 3 (clothes-lifestyle), 4 (upcycling), 5 (bolsos por material), 6 (bolsos + altacostura en /nice); verificar lightbox y móvil
+
+- [ ] Llaveros: galería Deportivos (llavero-futbol-1..10, foto 1 como principal) y nueva galería Rockeros (llavero-rock-1..6) con CTA "Pide el tuyo"; espera lotes 7 y 8

@@ -1,0 +1,128 @@
+import clothesColeccionSalamandraBlancoPatron from "@/assets/real/clothes-coleccion-salamandra-blanco-patron.webp.asset.json";
+import clothesColeccionSalamandraNegroPatron from "@/assets/real/clothes-coleccion-salamandra-negro-patron.webp.asset.json";
+import clothesColeccionSalamandraTurquesa from "@/assets/real/clothes-coleccion-salamandra-turquesa.webp.asset.json";
+import clothesColeccionSalamandraBlanco from "@/assets/real/clothes-coleccion-salamandra-blanco.webp.asset.json";
+import clothesColeccionSalamandraVerde from "@/assets/real/clothes-coleccion-salamandra-verde.webp.asset.json";
+import clothesColeccionSalamandraMorado from "@/assets/real/clothes-coleccion-salamandra-morado.webp.asset.json";
+import clothesColeccionVerdeNeon from "@/assets/real/clothes-coleccion-verde-neon.webp.asset.json";
+import clothesColeccionTucanRosa from "@/assets/real/clothes-coleccion-tucan-rosa.webp.asset.json";
+import clothesColeccionSalamandraEspaldaPoster from "@/assets/real/clothes-coleccion-salamandra-espalda-poster.webp.asset.json";
+import clothesColeccionSalamandraEspaldaRosa from "@/assets/real/clothes-coleccion-salamandra-espalda-rosa.webp.asset.json";
+import clothesDisenosLaminaMecha from "@/assets/real/clothes-disenos-lamina-mecha.webp.asset.json";
+import clothesDisenosMecha from "@/assets/real/clothes-disenos-mecha.webp.asset.json";
+import clothesDisenosLaminaColosalTitan from "@/assets/real/clothes-disenos-lamina-colosal-titan.webp.asset.json";
+import clothesDisenosColosalTitan from "@/assets/real/clothes-disenos-colosal-titan.webp.asset.json";
+import clothesDisenosLaminaDoom from "@/assets/real/clothes-disenos-lamina-doom.webp.asset.json";
+import clothesDisenosDoom from "@/assets/real/clothes-disenos-doom.webp.asset.json";
+import clothesDisenosLaminaGojo from "@/assets/real/clothes-disenos-lamina-gojo.webp.asset.json";
+import clothesDisenosJujutsuMorado from "@/assets/real/clothes-disenos-jujutsu-morado.webp.asset.json";
+import clothesDisenosLaminaJunjiIto from "@/assets/real/clothes-disenos-lamina-junji-ito.webp.asset.json";
+import clothesDisenosDevilman from "@/assets/real/clothes-disenos-devilman.webp.asset.json";
+import clothesLifestyleMechaGrafiti from "@/assets/real/clothes-lifestyle-mecha-grafiti.webp.asset.json";
+import clothesLifestyleSalamandraDuo from "@/assets/real/clothes-lifestyle-salamandra-duo.webp.asset.json";
+import clothesLifestyleBlancoColor from "@/assets/real/clothes-lifestyle-blanco-color.webp.asset.json";
+import clothesLifestyleMechaNoche from "@/assets/real/clothes-lifestyle-mecha-noche.webp.asset.json";
+import clothesLifestyleUvNeon from "@/assets/real/clothes-lifestyle-uv-neon.webp.asset.json";
+import clothesLifestyleNoWaste from "@/assets/real/clothes-lifestyle-no-waste.webp.asset.json";
+import clothesLifestyleHoodieNegro from "@/assets/real/clothes-lifestyle-hoodie-negro.webp.asset.json";
+import clothesLifestyleMechaCalle from "@/assets/real/clothes-lifestyle-mecha-calle.webp.asset.json";
+import clothesLifestyleDetalleBlanco from "@/assets/real/clothes-lifestyle-detalle-blanco.webp.asset.json";
+import clothesLifestyleMechaColgado from "@/assets/real/clothes-lifestyle-mecha-colgado.webp.asset.json";
+import upcyclingTaller1 from "@/assets/real/upcycling-taller-1.webp.asset.json";
+import upcyclingParches1 from "@/assets/real/upcycling-parches-1.webp.asset.json";
+import upcyclingTintaNeon from "@/assets/real/upcycling-tinta-neon.webp.asset.json";
+import upcyclingParches3 from "@/assets/real/upcycling-parches-3.webp.asset.json";
+import upcyclingCosturaColor from "@/assets/real/upcycling-costura-color.webp.asset.json";
+import upcyclingParches2 from "@/assets/real/upcycling-parches-2.webp.asset.json";
+import upcyclingPinturas from "@/assets/real/upcycling-pinturas.webp.asset.json";
+import upcyclingTelasColor from "@/assets/real/upcycling-telas-color.webp.asset.json";
+import upcyclingTintaVerde from "@/assets/real/upcycling-tinta-verde.webp.asset.json";
+import upcyclingTaller2 from "@/assets/real/upcycling-taller-2.webp.asset.json";
+import bolsoCambrellaBlanco from "@/assets/real/bolso-cambrella-blanco.webp.asset.json";
+import bolsoLonaMochilaMensaje from "@/assets/real/bolso-lona-mochila-mensaje.webp.asset.json";
+import bolsoLonaToteEco from "@/assets/real/bolso-lona-tote-eco.webp.asset.json";
+import bolsoLonaNavidad from "@/assets/real/bolso-lona-navidad.webp.asset.json";
+import bolsoLienzoPedidoEmpresa from "@/assets/real/bolso-lienzo-pedido-empresa.webp.asset.json";
+import bolsoLienzoBaby from "@/assets/real/bolso-lienzo-baby.webp.asset.json";
+import bolsoLienzoSaquitoLogo from "@/assets/real/bolso-lienzo-saquito-logo.webp.asset.json";
+import bolsoLienzoSaquitoMarca from "@/assets/real/bolso-lienzo-saquito-marca.webp.asset.json";
+import bolsoLienzoBotella from "@/assets/real/bolso-lienzo-botella.webp.asset.json";
+import bolsoLienzoBotella2 from "@/assets/real/bolso-lienzo-botella-2.webp.asset.json";
+import bolsoLienzoMini from "@/assets/real/bolso-lienzo-mini.webp.asset.json";
+import bolsoLienzoSaquito2 from "@/assets/real/bolso-lienzo-saquito-2.webp.asset.json";
+import bolsoLienzoSaquito3 from "@/assets/real/bolso-lienzo-saquito-3.webp.asset.json";
+import bolsoYuteToteInstitucional from "@/assets/real/bolso-yute-tote-institucional.webp.asset.json";
+import bolsoYuteMochilaEstampada from "@/assets/real/bolso-yute-mochila-estampada.webp.asset.json";
+import bolsoYuteBotella from "@/assets/real/bolso-yute-botella.webp.asset.json";
+import bolsoYuteBotella2 from "@/assets/real/bolso-yute-botella-2.webp.asset.json";
+import bolsoYuteSaquito from "@/assets/real/bolso-yute-saquito.webp.asset.json";
+import altacosturaVestidoFloral from "@/assets/real/altacostura-vestido-floral.webp.asset.json";
+import altacosturaVestidoMexicano from "@/assets/real/altacostura-vestido-mexicano.webp.asset.json";
+
+/**
+ * Lotes de fotos propias enviadas para las galerías. El grupo se asigna por el prefijo del nombre
+ * (ver groupForFile en galleries.ts); el orden aquí es el orden en que se muestran.
+ */
+export type BatchPhoto = { file: string; src: string; alt: string; width: number; height: number; caption?: string };
+export const batchPhotos: BatchPhoto[] = [
+  { file: "clothes-coleccion-salamandra-blanco-patron", src: clothesColeccionSalamandraBlancoPatron.url, alt: "Hoodie gris claro con el logotipo Salamandra en verde rodeado de formas de colores, vista frontal", width: 1080, height: 1080, caption: "Salamandra gris · patrón de color" },
+  { file: "clothes-coleccion-salamandra-negro-patron", src: clothesColeccionSalamandraNegroPatron.url, alt: "Hoodie negro con el logotipo Salamandra en verde y formas de colores en el pecho y el bolsillo", width: 1080, height: 1080, caption: "Salamandra negro · patrón de color" },
+  { file: "clothes-coleccion-salamandra-turquesa", src: clothesColeccionSalamandraTurquesa.url, alt: "Hoodie turquesa con el logotipo Salamandra rodeado de formas de colores", width: 1080, height: 1080, caption: "Salamandra turquesa · patrón de color" },
+  { file: "clothes-coleccion-salamandra-blanco", src: clothesColeccionSalamandraBlanco.url, alt: "Hoodie gris claro con el logotipo Salamandra en verde musgo y letras japonesas en naranja", width: 1080, height: 1080, caption: "Salamandra gris" },
+  { file: "clothes-coleccion-salamandra-verde", src: clothesColeccionSalamandraVerde.url, alt: "Hoodie verde oscuro con el logotipo Salamandra en naranja y letras japonesas en rojo", width: 1080, height: 1080, caption: "Salamandra verde" },
+  { file: "clothes-coleccion-salamandra-morado", src: clothesColeccionSalamandraMorado.url, alt: "Hoodie morado con el logotipo Salamandra en verde neón", width: 1080, height: 1080, caption: "Salamandra morado" },
+  { file: "clothes-coleccion-verde-neon", src: clothesColeccionVerdeNeon.url, alt: "Hoodie verde neón con un pequeño tucán estampado en el pecho, sobre fondo negro", width: 1080, height: 1080, caption: "Verde neón con tucán" },
+  { file: "clothes-coleccion-tucan-rosa", src: clothesColeccionTucanRosa.url, alt: "Espalda de un hoodie rosa con un tucán azul estampado, sobre fondo negro", width: 1080, height: 1080, caption: "Tucán rosa" },
+  { file: "clothes-coleccion-salamandra-espalda-poster", src: clothesColeccionSalamandraEspaldaPoster.url, alt: "Espalda de un hoodie gris claro con estampado tipo póster de Salamandra, mensajes de reciclaje y la frase Human Being", width: 1080, height: 1080, caption: "Espalda póster" },
+  { file: "clothes-coleccion-salamandra-espalda-rosa", src: clothesColeccionSalamandraEspaldaRosa.url, alt: "Espalda de un hoodie gris claro con la palabra Salamandra repetida en rosa y fucsia", width: 1080, height: 1080, caption: "Espalda Salamandra rosa" },
+  { file: "clothes-disenos-lamina-mecha", src: clothesDisenosLaminaMecha.url, alt: "Lámina del diseño gráfico Mecha en verde neón y morado de Salamandra Clothes", width: 1080, height: 1080, caption: "Lámina Mecha" },
+  { file: "clothes-disenos-mecha", src: clothesDisenosMecha.url, alt: "Hoodie negro con el diseño Mecha en verde neón y morado, colgado en el taller", width: 800, height: 1200, caption: "Hoodie Mecha" },
+  { file: "clothes-disenos-lamina-colosal-titan", src: clothesDisenosLaminaColosalTitan.url, alt: "Lámina del diseño gráfico Colosal Titan en amarillo y rojo de Salamandra Clothes", width: 1080, height: 1080, caption: "Lámina Colosal Titan" },
+  { file: "clothes-disenos-colosal-titan", src: clothesDisenosColosalTitan.url, alt: "Persona con un hoodie negro estampado con el diseño Colosal Titan en amarillo y rojo", width: 800, height: 1200, caption: "Hoodie Colosal Titan" },
+  { file: "clothes-disenos-lamina-doom", src: clothesDisenosLaminaDoom.url, alt: "Lámina del diseño gráfico Doom con un rostro con cuernos en líneas rojas", width: 1080, height: 1080, caption: "Lámina Doom" },
+  { file: "clothes-disenos-doom", src: clothesDisenosDoom.url, alt: "Hoodie negro con el diseño Doom en blanco y rojo, colgado en el taller", width: 897, height: 1200, caption: "Hoodie Doom" },
+  { file: "clothes-disenos-lamina-gojo", src: clothesDisenosLaminaGojo.url, alt: "Lámina del diseño gráfico de Gojo Satoru en morado neón", width: 1080, height: 1080, caption: "Lámina Gojo" },
+  { file: "clothes-disenos-jujutsu-morado", src: clothesDisenosJujutsuMorado.url, alt: "Hoodie lila con un estampado de Jujutsu Kaisen, colgado en el taller", width: 861, height: 1200, caption: "Hoodie Jujutsu Kaisen" },
+  { file: "clothes-disenos-lamina-junji-ito", src: clothesDisenosLaminaJunjiIto.url, alt: "Lámina del diseño gráfico Uzumaki de Junji Ito en tonos morados", width: 1080, height: 1080, caption: "Lámina Junji Ito" },
+  { file: "clothes-disenos-devilman", src: clothesDisenosDevilman.url, alt: "Hoodie negro con el diseño Devilman en rojo y blanco, colgado en el taller", width: 800, height: 1200, caption: "Hoodie Devilman" },
+  { file: "clothes-lifestyle-mecha-grafiti", src: clothesLifestyleMechaGrafiti.url, alt: "Mujer con el hoodie negro Mecha, de pie sobre el césped frente a un muro con grafitis", width: 1200, height: 1200 },
+  { file: "clothes-lifestyle-salamandra-duo", src: clothesLifestyleSalamandraDuo.url, alt: "Dos jóvenes con hoodies azules al aire libre junto al logotipo Salamandra en naranja", width: 1080, height: 1080 },
+  { file: "clothes-lifestyle-blanco-color", src: clothesLifestyleBlancoColor.url, alt: "Mujer con el hoodie gris Salamandra de patrón de color y la capucha puesta, junto a una ventana", width: 480, height: 720 },
+  { file: "clothes-lifestyle-mecha-noche", src: clothesLifestyleMechaNoche.url, alt: "Mujer con el hoodie negro Mecha agachada junto a un perro y un balón, en la calle de noche", width: 900, height: 1200 },
+  { file: "clothes-lifestyle-uv-neon", src: clothesLifestyleUvNeon.url, alt: "Silueta con hoodie bajo luz ultravioleta y estampados en verde neón", width: 800, height: 1200 },
+  { file: "clothes-lifestyle-no-waste", src: clothesLifestyleNoWaste.url, alt: "Mujer con el hoodie Mecha y las frases manuscritas We Craft Style y No Waste", width: 892, height: 1200 },
+  { file: "clothes-lifestyle-hoodie-negro", src: clothesLifestyleHoodieNegro.url, alt: "Hombre con hoodie negro y un estampado verde en la manga, en una terraza de la ciudad", width: 800, height: 1200 },
+  { file: "clothes-lifestyle-mecha-calle", src: clothesLifestyleMechaCalle.url, alt: "Mujer con el hoodie negro Mecha frente a un muro con grafitis", width: 900, height: 1200 },
+  { file: "clothes-lifestyle-detalle-blanco", src: clothesLifestyleDetalleBlanco.url, alt: "Detalle del hoodie gris Salamandra con patrón de color y cordones negros", width: 400, height: 720 },
+  { file: "clothes-lifestyle-mecha-colgado", src: clothesLifestyleMechaColgado.url, alt: "Hoodie negro Mecha colgado, en una foto en blanco y negro con el estampado a color", width: 857, height: 1200 },
+  { file: "upcycling-taller-1", src: upcyclingTaller1.url, alt: "Artesana recortando a mano telas de colores sobre la mesa del taller de upcycling", width: 800, height: 1200 },
+  { file: "upcycling-parches-1", src: upcyclingParches1.url, alt: "Artesana recortando un parche mientras una sudadera rosa con parche espera en el maniquí", width: 800, height: 1200 },
+  { file: "upcycling-tinta-neon", src: upcyclingTintaNeon.url, alt: "Serigrafía con tinta morada sobre un marco amarillo en el taller", width: 1200, height: 1200 },
+  { file: "upcycling-parches-3", src: upcyclingParches3.url, alt: "Letras y figuras de tela recortadas a mano para parches, sobre la mesa de trabajo", width: 1200, height: 1200 },
+  { file: "upcycling-costura-color", src: upcyclingCosturaColor.url, alt: "Artesana cosiendo a mano una prenda blanca entre telas de colores", width: 800, height: 1200 },
+  { file: "upcycling-parches-2", src: upcyclingParches2.url, alt: "Espalda de una sudadera rosa con un parche turquesa aplicado, sobre un maniquí", width: 800, height: 1200 },
+  { file: "upcycling-pinturas", src: upcyclingPinturas.url, alt: "Mezcla de tintas moradas y verdes para serigrafía en el taller", width: 1200, height: 800 },
+  { file: "upcycling-telas-color", src: upcyclingTelasColor.url, alt: "Artesana marcando una prenda blanca antes de intervenirla con telas de colores", width: 800, height: 1200 },
+  { file: "upcycling-tinta-verde", src: upcyclingTintaVerde.url, alt: "Grabación con el celular de la mezcla de tinta verde neón para serigrafía", width: 1200, height: 1200 },
+  { file: "upcycling-taller-2", src: upcyclingTaller2.url, alt: "Artesana trabajando sobre la mesa del taller con prendas y una plancha térmica al fondo", width: 800, height: 1200 },
+  { file: "bolso-cambrella-blanco", src: bolsoCambrellaBlanco.url, alt: "Bolso de cambrella blanco con ribete negro y asas, sobre fondo negro", width: 1080, height: 1080, caption: "Bolso blanco con ribete" },
+  { file: "bolso-lona-mochila-mensaje", src: bolsoLonaMochilaMensaje.url, alt: "Mochila de lona clara con cordones y la frase Se trata de revolucionar todas las relaciones sociales", width: 1080, height: 1080, caption: "Mochila con mensaje" },
+  { file: "bolso-lona-tote-eco", src: bolsoLonaToteEco.url, alt: "Bolso tote de lona clara con el logotipo Eco Bags en verde y etiqueta colgante", width: 1080, height: 1080, caption: "Tote Eco Bags" },
+  { file: "bolso-lona-navidad", src: bolsoLonaNavidad.url, alt: "Bolso de lona clara con cordón y un árbol navideño estampado con la frase Merry Christmas", width: 1080, height: 1080, caption: "Bolso navideño con árbol" },
+  { file: "bolso-lienzo-pedido-empresa", src: bolsoLienzoPedidoEmpresa.url, alt: "Pedido empresarial de bolsos de lienzo con el mensaje No uso bolsas plásticas", width: 1135, height: 853, caption: "Pedido para empresa" },
+  { file: "bolso-lienzo-baby", src: bolsoLienzoBaby.url, alt: "Saquito de lienzo con el logotipo Baby Moccs estampado en negro, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito Baby Moccs" },
+  { file: "bolso-lienzo-saquito-logo", src: bolsoLienzoSaquitoLogo.url, alt: "Saquito de lienzo con el logotipo Chocoinch estampado, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito con logo" },
+  { file: "bolso-lienzo-saquito-marca", src: bolsoLienzoSaquitoMarca.url, alt: "Saquito alargado de lienzo con cordón y el logotipo Kauzarina Garden", width: 1080, height: 1080, caption: "Saquito con marca" },
+  { file: "bolso-lienzo-botella", src: bolsoLienzoBotella.url, alt: "Funda de lienzo para botella con el logotipo Mall El Jardín, sobre fondo negro", width: 1080, height: 1080, caption: "Funda para botella" },
+  { file: "bolso-lienzo-botella-2", src: bolsoLienzoBotella2.url, alt: "Funda de lienzo para botella con cordón y una espiral estampada, sobre fondo negro", width: 1080, height: 1080, caption: "Funda para botella con logo" },
+  { file: "bolso-lienzo-mini", src: bolsoLienzoMini.url, alt: "Mini saquito de lienzo con cordón y una frase manuscrita estampada", width: 1080, height: 1080, caption: "Mini saquito" },
+  { file: "bolso-lienzo-saquito-2", src: bolsoLienzoSaquito2.url, alt: "Saquito de lienzo natural sin estampar, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito natural" },
+  { file: "bolso-lienzo-saquito-3", src: bolsoLienzoSaquito3.url, alt: "Saquito de lienzo claro con cordón negro, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito con cordón negro" },
+  { file: "bolso-yute-tote-institucional", src: bolsoYuteToteInstitucional.url, alt: "Bolso tote de yute con el logotipo del Instituto Nacional de Pesca de Ecuador en blanco", width: 1080, height: 1080, caption: "Tote institucional" },
+  { file: "bolso-yute-mochila-estampada", src: bolsoYuteMochilaEstampada.url, alt: "Bolso de yute con asa larga y estampado Ecuador en negro, sobre fondo negro", width: 1080, height: 1080, caption: "Bolso estampado" },
+  { file: "bolso-yute-botella", src: bolsoYuteBotella.url, alt: "Funda de yute para botella con cordón y la palabra Isaca estampada", width: 1080, height: 1080, caption: "Funda para botella" },
+  { file: "bolso-yute-botella-2", src: bolsoYuteBotella2.url, alt: "Funda de yute para botella con cordón negro, sin estampar", width: 1080, height: 1080, caption: "Funda para botella lisa" },
+  { file: "bolso-yute-saquito", src: bolsoYuteSaquito.url, alt: "Saquito de yute natural sin estampar, sobre fondo negro", width: 1080, height: 1080, caption: "Saquito liso" },
+  { file: "altacostura-vestido-floral", src: altacosturaVestidoFloral.url, alt: "Vestido de gala largo negro con flores rosadas y cuello halter, en un jardín tropical", width: 851, height: 1200, caption: "Vestido floral" },
+  { file: "altacostura-vestido-mexicano", src: altacosturaVestidoMexicano.url, alt: "Vestido de gala negro con bordado floral de colores y falda amplia de tul dorado", width: 236, height: 236, caption: "Vestido bordado" },
+];
