@@ -1,6 +1,6 @@
 import { test, expect } from "bun:test";
 import { groupForFile, galleryFor, galleryPhotos } from "../src/lib/galleries";
-import { keychainLines, keychainLink, materials, bagModels, upcyclingQuoteLink, upcyclingServices, niceAppointmentLink } from "../src/lib/product-catalog";
+import { keychainLines, keychainLink, niceDesignLink, materials, bagModels, upcyclingQuoteLink, upcyclingServices, niceAppointmentLink } from "../src/lib/product-catalog";
 
 test("bag prefixes map to their material gallery", () => {
   expect(groupForFile("bolso-cambrella-troquelado-3.jpg")).toBe("bolso-cambrella");
@@ -16,6 +16,9 @@ test("clothes, upcycling, keychain and couture prefixes map to their galleries",
   expect(groupForFile("llavero-futbol-1.jpg")).toBe("llavero-futbol");
   expect(groupForFile("llavero-rock-6.jpg")).toBe("llavero-rock");
   expect(groupForFile("altacostura-1.jpg")).toBe("altacostura");
+  expect(groupForFile("altacostura-taller-2.jpg")).toBe("altacostura-taller");
+  expect(groupForFile("altacostura-infantil-4.jpg")).toBe("altacostura-infantil");
+  expect(groupForFile("drag-1.jpg")).toBe("drag");
   expect(groupForFile("foto-sin-prefijo.jpg")).toBeUndefined();
 });
 test("bag photos sit in their material block, older photos first", () => {
@@ -29,8 +32,7 @@ test("the six photo batches fill every gallery that was waiting for photos", () 
   expect(galleryFor("clothes-disenos")).toHaveLength(10);
   expect(galleryFor("clothes-lifestyle")).toHaveLength(10);
   expect(galleryFor("upcycling")).toHaveLength(10);
-  expect(galleryFor("altacostura").map(p => p.file)).toEqual(["altacostura-vestido-floral", "altacostura-vestido-mexicano"]);
-  expect(galleryFor("llavero-futbol")).toHaveLength(0);
+  expect(galleryPhotos.some(p => p.file.startsWith("altacostura-vestido-"))).toBe(false);
 });
 test("every batch photo lands in the gallery its file prefix names", () => {
   for (const p of galleryPhotos.filter(p => groupForFile(p.file))) expect(p.group).toBe(groupForFile(p.file)!);
@@ -46,4 +48,15 @@ test("keychain lines are Deportivos and Rockeros, each ordered through WhatsApp"
   const link = new URL(keychainLink("Rockeros"));
   expect(link.origin + link.pathname).toBe("https://wa.me/593987970263");
   expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero pedir llaveros rockeros.");
+});
+test("lots 7 and 8 fill Deportivos (boxed collection first) and Rockeros", () => {
+  const futbol = galleryFor("llavero-futbol").map(p => p.file);
+  expect(futbol).toHaveLength(10);
+  expect(futbol[0]).toBe("llavero-futbol-1");
+  expect(galleryFor("llavero-rock").map(p => p.file)).toEqual(["llavero-rock-1", "llavero-rock-2", "llavero-rock-3", "llavero-rock-4", "llavero-rock-5", "llavero-rock-6"]);
+});
+test("NiCe galleries book a made-to-measure design through WhatsApp", () => {
+  const link = new URL(niceDesignLink("DRAGs"));
+  expect(link.origin + link.pathname).toBe("https://wa.me/593987970263");
+  expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero agendar un diseño a medida de DRAGs con NiCe.");
 });
