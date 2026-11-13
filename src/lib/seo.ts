@@ -21,5 +21,7 @@ export const pageMetadata: Record<string, { title: string; description: string; 
  '/journal/upcycling-moda-que-dura-mas': { title: 'Upcycling: moda que dura más', description: 'Borrador: transformar, reparar y volver a usar prendas para dar una nueva historia a tu guardarropa.', image: 'ropa', article: true },
 };
 export function normalizedPath(path: string) { return path.replace(/\/+$/, '') || '/'; }
-export function showFloatingWhatsapp(path: string) { return !/^\/(?:en\/)?colores-que-comunican(?:\/|$)/.test(normalizedPath(path)); }
+/** Membership pages: the landing in both languages, the quiz, the capsule archive and all their sub-routes. */
+export function isMembershipPath(path: string) { return /^\/(?:(?:en\/)?colores-que-comunican|quiz|archivo)(?:\/|$)/.test(normalizedPath(path)); }
+export function showFloatingWhatsapp(path: string) { return !isMembershipPath(path); }
 export const localBusiness = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Salamandra', url: siteUrl, telephone: ['0987970263', '0998135903'], address: { '@type': 'PostalAddress', addressCountry: 'EC' }, areaServed: { '@type': 'Country', name: 'Ecuador' }, sameAs: brandSocials.map(s => s.url) };
