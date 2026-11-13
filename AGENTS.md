@@ -1,7 +1,7 @@
 # Architecture rules
 - Deduplicate React and React DOM and pre-optimize core React/router/head dependencies in Vite to prevent mixed runtime instances after dependency updates.
 - Treat design.md as the single editable style source; the Vite design plugin generates shared CSS/button tokens and Tailwind reads its scales to prevent visual drift.
-- Keep the brand homepage and its shared navigation/footer separate from both membership pages; preserve public quiz/archive URLs and redirect legacy English entry to retain existing bookmarks.
+- Membership pages (landing in both languages, quiz, archive) reuse the global brand header/footer plus a membership sub-bar whose destinations live in the typed brand module; header bar heights are published as CSS variables so content and the quiz frame offset correctly. Preserve public quiz/archive URLs and the legacy English redirect to retain bookmarks.
 - Store brand destinations and business contact/order constraints in a typed shared module so homepage and upcoming pages use consistent navigation and values.
 - Keep product specifications, prices, available sizes and WhatsApp message builders in a tested typed catalog; quote forms validate locally and open WhatsApp without storing data or creating payments.
 - Keep service request builders in a tested typed module and reuse one local WhatsApp form for event and contact requests; keep draft Journal content in a shared catalog so listing and articles stay aligned.
