@@ -1,8 +1,8 @@
 import { whatsappLink } from './product-catalog';
 export const colorPackages = [
-  { name: 'Esencial', items: ['Análisis de color personal', 'Paleta digital orientativa', 'Guía de combinaciones básicas'] },
-  { name: 'Estratégico', items: ['Todo lo incluido en Esencial', 'Color aplicado a tu imagen profesional', 'Combinaciones para tus objetivos', 'Guía digital personalizada'] },
-  { name: 'Integral', items: ['Todo lo incluido en Estratégico', 'Revisión de colores de tu guardarropa', 'Propuesta de looks y accesorios', 'Sesión de seguimiento'] },
+  { name: 'Esencial', price: '60 USD', items: ['Análisis de color personal', 'Paleta digital orientativa', 'Guía de combinaciones básicas'] },
+  { name: 'Estratégico', price: 'Por confirmar', items: ['Todo lo incluido en Esencial', 'Color aplicado a tu imagen profesional', 'Combinaciones para tus objetivos', 'Guía digital personalizada'] },
+  { name: 'Integral', price: 'Por confirmar', items: ['Todo lo incluido en Estratégico', 'Revisión de colores de tu guardarropa', 'Propuesta de looks y accesorios', 'Sesión de seguimiento'] },
 ] as const;
 export const eventTypes = ['Desfiles de moda', 'Pasarelas', 'Ferias', 'Obras de teatro', 'Conciertos', 'Espectáculos públicos'] as const;
 export const contactReasons = ['Bolsos para empresas', 'Ropa', 'Asesoría de color', 'Eventos', 'NiCe', 'Otro'] as const;
