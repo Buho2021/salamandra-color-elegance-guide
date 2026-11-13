@@ -31,7 +31,7 @@ const UpcyclingFeature = ({ showClothesLink = false }: { showClothesLink?: boole
           <p className="text-cream/80 text-lg leading-relaxed mt-8 max-w-lg">En nuestro taller cortamos, estampamos, bordamos y reconstruimos a mano. Cada pieza recupera su valor con una historia nueva.</p>
           {showClothesLink && <Button variant="link" className="px-0 mt-6 text-cream" asChild><Link to="/moda-consciente/salamandra-clothes">Conoce Salamandra Clothes<ArrowUpRight /></Link></Button>}
         </div>
-        <PhotoGallery photos={photos} label="Fotos del taller de upcycling" variant="mosaic" className="mt-12 lg:columns-4" />
+        <PhotoGallery photos={photos} label="Fotos del taller de upcycling" variant="mosaic" className={showClothesLink ? "mt-12 lg:columns-3" : "mt-12 lg:columns-4"} />
       </div>
       <div className="mt-20">
         <h3 className="font-heading text-4xl sm:text-5xl italic tracking-normal mb-3">Dale otra vida a tu prenda</h3>

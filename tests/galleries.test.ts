@@ -17,11 +17,23 @@ test("clothes, upcycling, keychain and couture prefixes map to their galleries",
   expect(groupForFile("altacostura-1.jpg")).toBe("altacostura");
   expect(groupForFile("foto-sin-prefijo.jpg")).toBeUndefined();
 });
-test("existing bag photos are relocated by material", () => {
-  expect(galleryFor("bolso-cambrella").map(p => p.file)).toEqual(["bolso-cambrella-troquelado", "bolso-cambrella-cordon"]);
-  expect(galleryFor("bolso-lona").map(p => p.file)).toEqual(["mochila-lona-estampada", "mochila-lona-estampada-2"]);
-  expect(galleryFor("bolso-lienzo").map(p => p.file)).toEqual(["bolso-lienzo-cordon-yute", "bolso-lienzo-navidad", "mochila-lienzo", "saquito-lienzo"]);
-  expect(galleryFor("bolso-yute").map(p => p.file)).toEqual(["bolso-yute-tote", "mochila-yute", "saquito-yute"]);
+test("bag photos sit in their material block, older photos first", () => {
+  expect(galleryFor("bolso-cambrella").map(p => p.file)).toEqual(["bolso-cambrella-troquelado", "bolso-cambrella-cordon", "bolso-cambrella-blanco"]);
+  expect(galleryFor("bolso-lona").map(p => p.file)).toEqual(["mochila-lona-estampada", "mochila-lona-estampada-2", "bolso-lona-mochila-mensaje", "bolso-lona-tote-eco", "bolso-lona-navidad"]);
+  expect(galleryFor("bolso-lienzo")).toHaveLength(13);
+  expect(galleryFor("bolso-yute")).toHaveLength(8);
+});
+test("the six photo batches fill every gallery that was waiting for photos", () => {
+  expect(galleryFor("clothes-coleccion")).toHaveLength(10);
+  expect(galleryFor("clothes-disenos")).toHaveLength(10);
+  expect(galleryFor("clothes-lifestyle")).toHaveLength(10);
+  expect(galleryFor("upcycling")).toHaveLength(12);
+  expect(galleryFor("altacostura").map(p => p.file)).toEqual(["altacostura-vestido-floral", "altacostura-vestido-mexicano"]);
+  expect(galleryFor("llavero-futbol")).toHaveLength(0);
+});
+test("every batch photo lands in the gallery its file prefix names", () => {
+  for (const p of galleryPhotos.filter(p => groupForFile(p.file))) expect(p.group).toBe(groupForFile(p.file)!);
+  expect(new Set(galleryPhotos.map(p => p.file)).size).toBe(galleryPhotos.length);
 });
 test("every gallery photo has Spanish alt text", () => { for (const p of galleryPhotos) expect(p.alt.length).toBeGreaterThan(10); });
 test("lona and lienzo are separate materials", () => { expect(materials.map(m => m.name)).toEqual(["Cambrella", "Lona", "Lienzo", "Yute"]); expect(bagModels.filter(m => m.material === "Lienzo").map(m => m.model)).toEqual(["Bolso promocional"]); });
