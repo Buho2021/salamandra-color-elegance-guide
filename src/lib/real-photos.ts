@@ -49,4 +49,7 @@ export const realPhotos = {
  christmasBag: { src: christmasBag.url, alt: "Bolso de lienzo con estampado navideño y cierre de cordón sobre fondo negro", width: 1080, height: 1080 },
  juteTote: { src: juteTote.url, alt: "Bolso tote de yute natural con asas largas sobre fondo negro", width: 1080, height: 1080 },
  linenCord: { src: linenCord.url, alt: "Bolso de lienzo claro con cierre de cordón de yute sobre fondo negro", width: 1080, height: 1080 },
+ cambrellaDieCut: { src: cambrellaDieCut.url, alt: "Bolso de cambrella verde con asa troquelada sobre fondo negro", width: 1080, height: 1080 },
+ cambrellaCord: { src: cambrellaCord.url, alt: "Bolso de cambrella naranja con cierre de cordón sobre fondo negro", width: 1400, height: 933 },
+ upcyclingWorkshop: { src: upcyclingWorkshop.url, alt: "Corte manual de una prenda blanca durante un proceso de upcycling en el taller de Salamandra", width: 933, height: 1400 },
 } as const;
