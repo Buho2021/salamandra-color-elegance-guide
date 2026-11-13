@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Instagram, Facebook, Music2, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import SocialLinks from "@/components/salamandra/SocialLinks";
 import { brandContact, brandNavigation } from "@/lib/salamandra";
 import isotipo from "@/assets/brand/isotipo-hoja-crema.svg";
 
@@ -13,9 +14,7 @@ const BrandFooter = () => (
       </div>
       <div className="border-t border-cream/15 mt-12 pt-8 flex flex-col sm:flex-row justify-between gap-6 text-xs text-cream/60">
         <p>© {new Date().getFullYear()} Salamandra · Ecuador</p>
-        <div className="flex flex-wrap gap-5" aria-label="Redes sociales pendientes">
-          {[{ label: "Instagram", Icon: Instagram }, { label: "Facebook", Icon: Facebook }, { label: "TikTok", Icon: Music2 }].map(({ label, Icon }) => <span key={label} title={`${label}: enlace pendiente`} className="inline-flex gap-2 items-center"><Icon className="w-4 h-4" />{label}<span className="sr-only"> — enlace pendiente</span></span>)}
-        </div>
+        <nav aria-label="Redes sociales"><SocialLinks linkClassName="text-cream/70 hover:text-cream" /></nav>
       </div>
     </div>
   </footer>
