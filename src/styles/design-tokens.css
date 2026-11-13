@@ -57,6 +57,10 @@
     --showcase-on-wine: 45 40% 96%;
     --showcase-on-gold: 0 0% 100%;
     --showcase-photo: 0 0% 85%;
+    /* Upcycling — acentos vivos exclusivos de las secciones Upcycling */
+    --upcycling-fuchsia: 322 90% 58%;
+    --upcycling-neon: 96 100% 58%;
+    --upcycling-turquoise: 176 80% 48%;
 
     --sign-aries: #C0392B;
     --sign-tauro: #4C7A4C;
