@@ -88,6 +88,11 @@ import altacosturaInfantil3 from "@/assets/real/altacostura-infantil-3.webp.asse
 import altacosturaInfantil4 from "@/assets/real/altacostura-infantil-4.webp.asset.json";
 import drag1 from "@/assets/real/drag-1.webp.asset.json";
 import drag2 from "@/assets/real/drag-2.webp.asset.json";
+import altacosturaInfantilExtra1 from "@/assets/real/altacostura-infantil-extra-1.webp.asset.json";
+import altacosturaInfantilExtra2 from "@/assets/real/altacostura-infantil-extra-2.webp.asset.json";
+import altacosturaInfantilExtra4 from "@/assets/real/altacostura-infantil-extra-4.webp.asset.json";
+import altacosturaInfantilExtra5 from "@/assets/real/altacostura-infantil-extra-5.webp.asset.json";
+import altacosturaInfantilExtra6 from "@/assets/real/altacostura-infantil-extra-6.webp.asset.json";
 
 /**
  * Lotes de fotos propias enviadas para las galerías. El grupo se asigna por el prefijo del nombre
@@ -183,6 +188,11 @@ export const batchPhotos: BatchPhoto[] = [
   { file: "altacostura-infantil-2", src: altacosturaInfantil2.url, alt: "Vestido infantil lila con encaje bordado, pedrería, cinturón con flores y falda de tul, en maniquí", width: 900, height: 1200, caption: "Princesa lila" },
   { file: "altacostura-infantil-3", src: altacosturaInfantil3.url, alt: "Vestido infantil de princesa con corsé marfil bordado y falda drapeada de tafetán morado, en maniquí bajo una sombrilla", width: 900, height: 1200, caption: "Princesa marfil y morado" },
   { file: "altacostura-infantil-4", src: altacosturaInfantil4.url, alt: "Vestido infantil blanco de encaje con lazo rosado y falda de tul en tonos pastel, junto a la diseñadora", width: 900, height: 1200, caption: "Tul pastel con lazo rosado" },
+  { file: "altacostura-infantil-extra-1", src: altacosturaInfantilExtra1.url, alt: "Niña con vestido de princesa marfil de tul y corpiño bordado, en pasarela junto a candidatas con vestidos de gala de lentejuelas", width: 1200, height: 900, caption: "Pequeña reina en pasarela" },
+  { file: "altacostura-infantil-extra-2", src: altacosturaInfantilExtra2.url, alt: "Niña con vestido blanco de primera comunión, corpiño bordado con pedrería y velo, frente al altar de una iglesia", width: 900, height: 1200, caption: "Vestido de primera comunión" },
+  { file: "altacostura-infantil-extra-4", src: altacosturaInfantilExtra4.url, alt: "Tres niñas con vestidos de princesa: uno de sirena turquesa con lentejuelas y dos lilas de satín con mangas rosadas, en un jardín", width: 1200, height: 900, caption: "Princesas sirena y lila" },
+  { file: "altacostura-infantil-extra-5", src: altacosturaInfantilExtra5.url, alt: "Dos reinas juveniles con corona y banda, una con vestido largo rosado de encaje y otra con vestido corto dorado estampado, en una calle de Quito", width: 801, height: 1200, caption: "Reinas juveniles con banda" },
+  { file: "altacostura-infantil-extra-6", src: altacosturaInfantilExtra6.url, alt: "Niña posando con tres artistas drag vestidos de ángel verde, sol dorado y princesa de vestido amarillo, en un desfile al aire libre", width: 1200, height: 900, caption: "Encuentro con artistas drag" },
   { file: "drag-1", src: drag1.url, alt: "Dos artistas drag con vestuario de sol dorado con alas y de princesa en azul y amarillo con lazo rojo, en un desfile al aire libre", width: 900, height: 1200, caption: "Sol dorado y princesa" },
   { file: "drag-2", src: drag2.url, alt: "Artista drag con vestido y tocado escultórico hechos con papel periódico, en un desfile al aire libre", width: 900, height: 1200, caption: "Vestido de papel periódico" },
 ];
