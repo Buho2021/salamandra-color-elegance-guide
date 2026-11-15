@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import SocialLinks from "@/components/salamandra/SocialLinks";
+import { MembershipFooterBand } from "@/components/salamandra/MembershipCTA";
 import { brandContact, brandNavigationFor, type BrandLocale } from "@/lib/salamandra";
 import isotipo from "@/assets/brand/isotipo-hoja-crema.svg";
 
@@ -12,6 +13,8 @@ const copy = {
 const BrandFooter = ({ locale = "es" }: { locale?: BrandLocale }) => {
   const t = copy[locale];
   return (
+    <>
+    <MembershipFooterBand locale={locale} />
     <footer className="bg-charcoal text-cream px-6 md:px-12 py-16">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-12">
@@ -25,6 +28,7 @@ const BrandFooter = ({ locale = "es" }: { locale?: BrandLocale }) => {
         </div>
       </div>
     </footer>
+    </>
   );
 };
 export default BrandFooter;

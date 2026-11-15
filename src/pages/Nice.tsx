@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { ProductLayout, ProductHero } from "@/components/salamandra/ProductLayout";
 import PhotoGallery from "@/components/salamandra/PhotoGallery";
+import MembershipCTA from "@/components/salamandra/MembershipCTA";
 import { Button } from "@/components/ui/button";
 import { galleryFor, type GalleryPhoto } from "@/lib/galleries";
 import { niceAppointmentLink, niceDesignLink, type NiceDesignLine } from "@/lib/product-catalog";
@@ -30,6 +31,7 @@ const galleryGrid = "sm:grid-cols-3 lg:grid-cols-4";
 
 const CoutureExtras = () => <>
   {couture.length > 0 && <><PhotoGallery photos={couture} label="Galería de Alta Costura" className={cn("mt-8", galleryGrid)} /><DesignButton line="Alta Costura" className="mt-8" /></>}
+  <MembershipCTA page="nice" className="mt-16" />
   {workshop.length > 0 && <section aria-labelledby="taller-title" className="mt-16 grid gap-8 md:grid-cols-[1fr_2fr] items-center rounded-lg border border-border bg-background p-6 sm:p-10">
     <div><p className="text-xs text-taupe mb-4">ALTA COSTURA · TALLER</p><h3 id="taller-title" className="font-heading text-3xl sm:text-4xl italic tracking-normal mb-4">Del taller a la pasarela</h3><p className="text-taupe leading-relaxed">Cada pieza se diseña, corta y ajusta a mano en nuestro taller, a la medida de quien la lleva.</p></div>
     <PhotoGallery photos={workshop} label="Fotos del taller de Alta Costura" />

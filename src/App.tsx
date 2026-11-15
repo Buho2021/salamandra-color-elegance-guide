@@ -21,6 +21,8 @@ import Quiz from "./pages/Quiz";
 import CapsuleArchive from "./pages/CapsuleArchive";
 import SiteMetadata from "./components/SiteMetadata";
 import FloatingWhatsApp from "./components/salamandra/FloatingWhatsApp";
+import MembershipSlideIn from "./components/salamandra/MembershipSlideIn";
+import PixelClickTracker from "./components/salamandra/PixelClickTracker";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ const App = () => (
       <BrowserRouter>
         <SiteMetadata />
         <FloatingWhatsApp />
+        <MembershipSlideIn />
+        <PixelClickTracker />
         <Routes>
           <Route path="/" element={<Salamandra />} />
           <Route path="/moda-consciente" element={<ConsciousFashion />} />
