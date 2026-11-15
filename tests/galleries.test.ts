@@ -60,3 +60,10 @@ test("NiCe galleries book a made-to-measure design through WhatsApp", () => {
   expect(link.origin + link.pathname).toBe("https://wa.me/593987970263");
   expect(link.searchParams.get("text")).toBe("Hola Salamandra, quiero agendar un diseño a medida de DRAGs con NiCe.");
 });
+test("lot 9 fills Alta Costura (fuchsia cape dress first) and the workshop block", () => {
+  const couture = galleryFor("altacostura").map(p => p.file);
+  expect(couture).toHaveLength(8);
+  expect(couture[0]).toBe("altacostura-4");
+  expect(couture.every(f => /^altacostura-\d$/.test(f))).toBe(true);
+  expect(galleryFor("altacostura-taller").map(p => p.file)).toEqual(["altacostura-taller-1", "altacostura-taller-2"]);
+});

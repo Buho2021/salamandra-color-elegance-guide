@@ -72,6 +72,16 @@ import llaveroRock3 from "@/assets/real/llavero-rock-3.webp.asset.json";
 import llaveroRock4 from "@/assets/real/llavero-rock-4.webp.asset.json";
 import llaveroRock5 from "@/assets/real/llavero-rock-5.webp.asset.json";
 import llaveroRock6 from "@/assets/real/llavero-rock-6.webp.asset.json";
+import altacostura1 from "@/assets/real/altacostura-1.webp.asset.json";
+import altacostura2 from "@/assets/real/altacostura-2.webp.asset.json";
+import altacostura3 from "@/assets/real/altacostura-3.webp.asset.json";
+import altacostura4 from "@/assets/real/altacostura-4.webp.asset.json";
+import altacostura5 from "@/assets/real/altacostura-5.webp.asset.json";
+import altacostura6 from "@/assets/real/altacostura-6.webp.asset.json";
+import altacostura7 from "@/assets/real/altacostura-7.webp.asset.json";
+import altacostura8 from "@/assets/real/altacostura-8.webp.asset.json";
+import altacosturaTaller1 from "@/assets/real/altacostura-taller-1.webp.asset.json";
+import altacosturaTaller2 from "@/assets/real/altacostura-taller-2.webp.asset.json";
 
 /**
  * Lotes de fotos propias enviadas para las galerías. El grupo se asigna por el prefijo del nombre
@@ -153,4 +163,14 @@ export const batchPhotos: BatchPhoto[] = [
   { file: "llavero-rock-4", src: llaveroRock4.url, alt: "Llaveros de AC/DC y Rolling Stones en cajas kraft con ventana, listos para regalar", width: 900, height: 1200, caption: "En caja kraft" },
   { file: "llavero-rock-5", src: llaveroRock5.url, alt: "Llavero de tela sublimada de Guns N' Roses con dos stickers a juego", width: 1200, height: 900, caption: "Guns N' Roses" },
   { file: "llavero-rock-6", src: llaveroRock6.url, alt: "Stickers de bandas de rock como AC/DC, Bon Jovi, Guns N' Roses, Rolling Stones y Metallica", width: 900, height: 1200, caption: "Stickers de bandas" },
+  { file: "altacostura-4", src: altacostura4.url, alt: "Vestido fucsia de pedrería con escote profundo, abertura y capa larga, en pasarela", width: 675, height: 1200, caption: "Vestido fucsia con capa" },
+  { file: "altacostura-6", src: altacostura6.url, alt: "Vestido plateado de pedrería con aberturas en la cintura y capa blanca de tul, en pasarela", width: 900, height: 1200, caption: "Vestido plateado con capa" },
+  { file: "altacostura-3", src: altacostura3.url, alt: "Reina con banda azul y vestido largo azul noche de lentejuelas con abertura en la pierna", width: 900, height: 1200, caption: "Vestido azul de lentejuelas" },
+  { file: "altacostura-5", src: altacostura5.url, alt: "Vestido largo de terciopelo azul rey con escote corazón, manga larga y abertura", width: 900, height: 1200, caption: "Vestido de terciopelo azul" },
+  { file: "altacostura-7", src: altacostura7.url, alt: "Dos mujeres en un trono blanco con vestidos de gala en tonos champán y rosa palo con encaje", width: 1200, height: 900, caption: "Vestidos de gala en champán y rosa" },
+  { file: "altacostura-1", src: altacostura1.url, alt: "Vestido corto negro con flores turquesa y amarillas, espalda con tiras cruzadas, en un patio colonial", width: 901, height: 1200, caption: "Vestido floral con espalda cruzada" },
+  { file: "altacostura-8", src: altacostura8.url, alt: "Vestido corto negro con estampado de flores turquesa y amarillas y cuello halter, junto a una cruz de piedra", width: 901, height: 1200, caption: "Vestido floral halter" },
+  { file: "altacostura-2", src: altacostura2.url, alt: "Detalle del vestido negro con flores turquesa, amarillas y rosadas y cuello halter", width: 901, height: 1200, caption: "Detalle del estampado floral" },
+  { file: "altacostura-taller-1", src: altacosturaTaller1.url, alt: "Prueba de un traje de leopardo con pedrería en el taller, mientras una costurera ajusta el bajo", width: 900, height: 1200, caption: "Prueba y ajuste en el taller" },
+  { file: "altacostura-taller-2", src: altacosturaTaller2.url, alt: "Costurera ajustando en el taller un vestido de Reina de Corazones con corsé negro, mangas rojas y falda de tul", width: 900, height: 1200, caption: "Ajuste del vestido Reina de Corazones" },
 ];
