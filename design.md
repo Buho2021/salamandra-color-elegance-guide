@@ -379,6 +379,7 @@ Un rem equivale a 16px. La escala de espacios incluye medios pasos (1 = 4px, 1.5
 - Radios de marca: sm 4px, md 6px, lg 8px. Heredados: xl 12px, 2xl 16px, 3xl 24px, full 9999px.
 - Upcycling: única excepción cromática del sitio. Fondo overlay (negro), texto cream y acentos fucsia, verde neón y turquesa (tokens --upcycling-*), solo dentro de las secciones Upcycling; botón variante upcycling.
 - Galerías: fotos de estudio con fondo negro en tarjetas overlay con object-contain; mosaico editorial en columnas con proporción natural; lightbox con fondo overlay.
+- Membresía: botón variante membership (relleno charcoal, texto crema) para el acceso destacado del menú; barra superior de anuncio en charcoal con texto crema.
 - Transiciones generales 300ms; elevación 500ms, -4px. Botones elevados -2px. Se conservan las animaciones actuales.
 
 ## Botones
@@ -397,7 +398,8 @@ Todos utilizan Button y estas variantes; la tabla siguiente es la definición co
     "showcase": "showcase-button rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 font-medium",
     "heroOutline": "border-2 border-foreground/20 bg-background/80 backdrop-blur-sm text-foreground hover:bg-foreground hover:text-background rounded-full font-medium tracking-wide",
     "elegant": "bg-primary text-foreground hover:bg-primary/80 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 font-medium tracking-wide",
-    "upcycling": "bg-upcycling-neon text-overlay hover:bg-upcycling-neon/90 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 font-medium tracking-wide"
+    "upcycling": "bg-upcycling-neon text-overlay hover:bg-upcycling-neon/90 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 font-medium tracking-wide",
+    "membership": "bg-charcoal text-cream hover:bg-charcoal/90 rounded-full shadow-sm hover:shadow-md font-medium tracking-normal"
   },
   "size": {
     "default": "h-10 px-4 py-2",

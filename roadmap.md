@@ -43,3 +43,5 @@
 - [x] Llaveros: galería Deportivos (llavero-futbol-1..10, foto 1 como principal) y nueva galería Rockeros (llavero-rock-1..6) con CTA "Pide el tuyo"; lotes 7 y 8 integrados y verificados
 
 - [x] NiCe lotes 9 y 10: altacostura-1..8 en Alta Costura (altacostura-4 portada; quitar vestido-floral y vestido-mexicano), altacostura-taller-1..2 en "Del taller a la pasarela", altacostura-infantil-1..4 en "Alta Costura Infantil", drag-1..2 en DRAGs; CTA "Agenda tu diseño a medida"; lotes 9 y 10 integrados y verificados
+
+- [x] Membresía como producto principal: botón "Membresía" en menú (escritorio y móvil), barra superior cerrable, hero de membresía en inicio + "Qué recibes cada mes", MembershipCTA contextual (asesoría, moda consciente, NiCe/Alta Costura, eventos, final de artículos del Journal), bloque CTA sobre el pie, slide-in del quiz al 60% (una vez por sesión, excepto membresía/quiz), Pixel InitiateCheckout/Lead

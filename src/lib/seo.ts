@@ -1,7 +1,7 @@
 import { brandSocials } from './salamandra';
 export const siteUrl = 'https://www.salamandra.ec';
 export const pageMetadata: Record<string, { title: string; description: string; image?: string; article?: boolean }> = {
- '/': { title: 'Inicio', description: 'Moda consciente hecha en Ecuador: bolsos ecológicos, ropa upcycling, asesoría de color, diseños NiCe y eventos de moda y cultura.', image: 'inicio' },
+ '/': { title: 'Inicio', description: 'Colores que Comunican: tu guía mensual de colores y outfits desde $9.99. Y moda consciente hecha en Ecuador: bolsos ecológicos, upcycling, NiCe y eventos.', image: 'inicio' },
  '/moda-consciente': { title: 'Moda consciente', description: 'Descubre bolsos ecológicos personalizados, llaveros y ropa upcycling de Salamandra. Diseño y confección artesanal en Ecuador.', image: 'proceso' },
  '/moda-consciente/bolsos-empresas': { title: 'Bolsos ecológicos para empresas', description: 'Cotiza bolsos personalizados para tu marca desde 100 unidades. Cambrella, lona, lienzo y yute, confeccionados e impresos a mano en Ecuador.', image: 'moda' },
  '/moda-consciente/accesorios': { title: 'Llaveros ecológicos', description: 'Llaveros ecológicos deportivos y rockeros con personalidad. Descubre las líneas de accesorios Salamandra y pide por WhatsApp.', image: 'proceso' },
