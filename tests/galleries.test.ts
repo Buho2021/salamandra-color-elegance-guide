@@ -67,3 +67,7 @@ test("lot 9 fills Alta Costura (fuchsia cape dress first) and the workshop block
   expect(couture.every(f => /^altacostura-\d$/.test(f))).toBe(true);
   expect(galleryFor("altacostura-taller").map(p => p.file)).toEqual(["altacostura-taller-1", "altacostura-taller-2"]);
 });
+test("lot 10 fills Alta Costura Infantil and the DRAGs gallery", () => {
+  expect(galleryFor("altacostura-infantil").map(p => p.file)).toEqual(["altacostura-infantil-1", "altacostura-infantil-2", "altacostura-infantil-3", "altacostura-infantil-4"]);
+  expect(galleryFor("drag").map(p => p.file)).toEqual(["drag-1", "drag-2"]);
+});

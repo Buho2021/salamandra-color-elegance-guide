@@ -82,6 +82,12 @@ import altacostura7 from "@/assets/real/altacostura-7.webp.asset.json";
 import altacostura8 from "@/assets/real/altacostura-8.webp.asset.json";
 import altacosturaTaller1 from "@/assets/real/altacostura-taller-1.webp.asset.json";
 import altacosturaTaller2 from "@/assets/real/altacostura-taller-2.webp.asset.json";
+import altacosturaInfantil1 from "@/assets/real/altacostura-infantil-1.webp.asset.json";
+import altacosturaInfantil2 from "@/assets/real/altacostura-infantil-2.webp.asset.json";
+import altacosturaInfantil3 from "@/assets/real/altacostura-infantil-3.webp.asset.json";
+import altacosturaInfantil4 from "@/assets/real/altacostura-infantil-4.webp.asset.json";
+import drag1 from "@/assets/real/drag-1.webp.asset.json";
+import drag2 from "@/assets/real/drag-2.webp.asset.json";
 
 /**
  * Lotes de fotos propias enviadas para las galerías. El grupo se asigna por el prefijo del nombre
@@ -173,4 +179,10 @@ export const batchPhotos: BatchPhoto[] = [
   { file: "altacostura-2", src: altacostura2.url, alt: "Detalle del vestido negro con flores turquesa, amarillas y rosadas y cuello halter", width: 901, height: 1200, caption: "Detalle del estampado floral" },
   { file: "altacostura-taller-1", src: altacosturaTaller1.url, alt: "Prueba de un traje de leopardo con pedrería en el taller, mientras una costurera ajusta el bajo", width: 900, height: 1200, caption: "Prueba y ajuste en el taller" },
   { file: "altacostura-taller-2", src: altacosturaTaller2.url, alt: "Costurera ajustando en el taller un vestido de Reina de Corazones con corsé negro, mangas rojas y falda de tul", width: 900, height: 1200, caption: "Ajuste del vestido Reina de Corazones" },
+  { file: "altacostura-infantil-1", src: altacosturaInfantil1.url, alt: "Vestido infantil de princesa verde agua con bordados de flores, lentejuelas y falda de tul brillante, en maniquí", width: 900, height: 1200, caption: "Princesa verde agua" },
+  { file: "altacostura-infantil-2", src: altacosturaInfantil2.url, alt: "Vestido infantil lila con encaje bordado, pedrería, cinturón con flores y falda de tul, en maniquí", width: 900, height: 1200, caption: "Princesa lila" },
+  { file: "altacostura-infantil-3", src: altacosturaInfantil3.url, alt: "Vestido infantil de princesa con corsé marfil bordado y falda drapeada de tafetán morado, en maniquí bajo una sombrilla", width: 900, height: 1200, caption: "Princesa marfil y morado" },
+  { file: "altacostura-infantil-4", src: altacosturaInfantil4.url, alt: "Vestido infantil blanco de encaje con lazo rosado y falda de tul en tonos pastel, junto a la diseñadora", width: 900, height: 1200, caption: "Tul pastel con lazo rosado" },
+  { file: "drag-1", src: drag1.url, alt: "Dos artistas drag con vestuario de sol dorado con alas y de princesa en azul y amarillo con lazo rojo, en un desfile al aire libre", width: 900, height: 1200, caption: "Sol dorado y princesa" },
+  { file: "drag-2", src: drag2.url, alt: "Artista drag con vestido y tocado escultórico hechos con papel periódico, en un desfile al aire libre", width: 900, height: 1200, caption: "Vestido de papel periódico" },
 ];
