@@ -1,11 +1,10 @@
 import { ArrowDown } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
-import { membership, membershipCopy } from "@/lib/membership";
+import { membership } from "@/lib/membership";
 import { MembershipCheckoutButton, QuizButton } from "./MembershipButtons";
 
 /** Home hero: the Colores que Comunican membership is the main product of the site. */
 const MembershipHero = () => {
-  const t = membershipCopy.es;
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-lemon/60 via-cream to-rose/30" aria-labelledby="membership-hero-title">
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-16 lg:pt-32 lg:pb-24 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-center">
@@ -17,7 +16,7 @@ const MembershipHero = () => {
             <MembershipCheckoutButton />
             <QuizButton />
           </div>
-          <p className="mt-5 text-sm text-charcoal"><span className="font-heading text-2xl font-medium">{membership.price}</span><span className="text-taupe">/mes</span> <span className="text-taupe">· {t.priceLine}</span></p>
+          <p className="mt-5 text-sm text-taupe">desde <span className="font-heading text-2xl font-medium text-charcoal">{membership.price}</span>/mes · cancela cuando quieras</p>
         </div>
         <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
           <img src={heroImage} alt="Mujer con blazer azul marino, bufanda camel y cinturón café: un outfit con intención de color" width={784} height={1168} fetchPriority="high" className="w-full aspect-[4/5] object-cover object-top rounded-lg elegant-shadow" />
