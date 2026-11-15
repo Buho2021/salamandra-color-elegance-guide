@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import color from "@/assets/hero-image.jpg";
+import color from "@/assets/color-consulting-studio.jpg";
 import events from "@/assets/salamandra-eventos.jpg";
 import { realPhotos } from "@/lib/real-photos";
 import { corporateBags } from "@/lib/salamandra";
 
 const lines = [
   { name: "Moda consciente", eyebrow: "01 / Crear sin desperdiciar", phrase: `Bolsos ecológicos personalizados para empresas desde ${corporateBags.minimumUnits} unidades, hoodies upcycling y llaveros.`, path: "/moda-consciente", image: realPhotos.juteTote.src, alt: realPhotos.juteTote.alt, cta: "Conoce nuestra moda" },
-  { name: "Asesoría de color", eyebrow: "02 / Vestir con intención", phrase: "Descubre los colores que comunican quién eres.", path: "/asesoria-de-color", image: color, alt: "Estilo y color en un look editorial femenino", cta: "Encuentra tu paleta" },
+  { name: "Asesoría de color", eyebrow: "02 / Vestir con intención", phrase: "Descubre los colores que comunican quién eres.", path: "/asesoria-de-color", image: color, alt: "Estudio de asesoría de color con telas y paletas", cta: "Encuentra tu paleta" },
   { name: "Salamandra Eventos", eyebrow: "03 / Momentos que conectan", phrase: "Desfiles, pasarelas, ferias, teatro y conciertos.", path: "/eventos", image: events, alt: "Pasarela de moda en un patio ecuatoriano", cta: "Explora nuestros eventos" },
   { name: "NiCe", eyebrow: "04 / Una firma, tu esencia", phrase: "Diseños exclusivos de Nicole Cevallos.", path: "/nice", image: realPhotos.drag.src, alt: realPhotos.drag.alt, cta: "Descubre NiCe" },
 ];
