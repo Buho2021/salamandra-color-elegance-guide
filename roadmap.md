@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Reestructura de galerías: bolsos por material (Cambrella, Lona, Lienzo, Yute) sin tabla; galerías de Salamandra Clothes en pestañas; Upcycling colorido con 4 alternativas y WhatsApp (Clothes y /moda-consciente); galería Deportivos oculta sin fotos; Alta Costura en /nice con cita por WhatsApp; lightbox en todas las galerías.
-- [ ] Integrar los 6 lotes de fotos por prefijo (espera las fotos del propietario)
+- [x] Integrar los 6 lotes de fotos por prefijo
 - [x] Navegación unificada: encabezado y pie Salamandra en membresía (ES/EN), quiz y archivo; barra "Colores que Comunican" con Quiz gratis y membresía (destinos originales); enlace de regreso en el quiz; menú en inglés en /en; WhatsApp flotante oculto en membresía, quiz y archivo.
 - [x] Logo oficial: isotipo café (32 px) + "Salamandra." Cormorant 500 #32241b en menú; isotipo crema + logotipo crema + línea "MODA CONSCIENTE · ECUADOR" en Outfit mayúsculas espaciadas en pie; favicon y apple-touch-icon café sobre crema #f9f7f1; imagen OG por defecto crema con isotipo y logotipo centrados.
 - [x] Precio paquete Esencial de asesoría: 60 USD; Estratégico e Integral siguen "Por confirmar". Hoodies sin cambios.
@@ -42,4 +42,4 @@
 
 - [x] Llaveros: galería Deportivos (llavero-futbol-1..10, foto 1 como principal) y nueva galería Rockeros (llavero-rock-1..6) con CTA "Pide el tuyo"; lotes 7 y 8 integrados y verificados
 
-- [ ] NiCe lotes 9 y 10: altacostura-1..8 en Alta Costura (altacostura-4 portada; quitar vestido-floral y vestido-mexicano), altacostura-taller-1..2 en "Del taller a la pasarela", altacostura-infantil-1..4 en "Alta Costura Infantil", drag-1..2 en DRAGs; CTA "Agenda tu diseño a medida"; lote 9 integrado y verificado (8 Alta Costura + 2 taller); espera lote 10 (altacostura-infantil-1..4, drag-1..2)
+- [x] NiCe lotes 9 y 10: altacostura-1..8 en Alta Costura (altacostura-4 portada; quitar vestido-floral y vestido-mexicano), altacostura-taller-1..2 en "Del taller a la pasarela", altacostura-infantil-1..4 en "Alta Costura Infantil", drag-1..2 en DRAGs; CTA "Agenda tu diseño a medida"; lotes 9 y 10 integrados y verificados
