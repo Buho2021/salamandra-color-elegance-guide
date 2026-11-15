@@ -14,3 +14,4 @@
 - Load editorial fonts through the shared idempotent hook on each editorial view, so direct archive visits retain the same typography as the home.
 - Select quiz result photos by season and the existing outfit color indices; share weekend assets for identical combinations so photography stays aligned with recommendation logic.
 - Place gallery photos through the typed gallery catalog (owner batches listed in their own typed batch module), whose filename-prefix rule assigns each photo to its page gallery; galleries open a shared lightbox and render nothing when empty, so new batches only need catalog entries.
+- Keep membership promotion (checkout link, price copy, page banners, slide-in eligibility and Pixel event mapping) in one tested typed module; Pixel events fire from a single delegated link-click tracker, so membership page content never needs editing to be tracked.
