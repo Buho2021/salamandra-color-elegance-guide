@@ -65,7 +65,7 @@ const BrandHeader = ({ locale = "es", subNav }: Props) => {
       </div>
       {open && <nav id="brand-mobile-menu" aria-label={t.mobile} className="lg:hidden bg-cream px-6 pb-6 border-t border-border">
         {navigation.map(item => <Link key={item.path} to={item.path} onClick={() => setOpen(false)} className="block py-3 border-b border-border text-charcoal">{item.label}</Link>)}
-        <Button variant="membership" size="lg" className="mt-5 w-full rounded-full" asChild><a href={membership.checkoutUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{m.navLabel} · {m.priceLine}</a></Button>
+        <Button variant="membership" size="lg" className="mt-5 w-full rounded-full" asChild><a href={membership.checkoutUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>{m.menuLabel}</a></Button>
       </nav>}
     </header>
     {/* Pushes every page down by the announcement height so existing page offsets stay correct. */}

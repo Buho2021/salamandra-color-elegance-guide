@@ -13,6 +13,7 @@ export const membership = {
 export const membershipCopy = {
   es: {
     navLabel: "Membresía",
+    menuLabel: `Membresía · ${membership.price}/mes`,
     checkout: "Quiero mi membresía",
     quiz: "Haz el quiz gratis",
     priceLine: `desde ${membership.price}/mes · cancela cuando quieras`,
@@ -22,6 +23,7 @@ export const membershipCopy = {
   },
   en: {
     navLabel: "Membership",
+    menuLabel: `Membership · ${membership.price}/month`,
     checkout: "Join the membership",
     quiz: "Take the free quiz",
     priceLine: `from ${membership.price}/month · cancel anytime`,
