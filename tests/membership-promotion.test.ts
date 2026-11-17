@@ -1,5 +1,6 @@
 import { test, expect } from 'bun:test';
-import { membership, membershipCopy, pixelEventForHref, scrollRatio, shouldShowSlideIn, slideInAllowedOn } from '../src/lib/membership';
+import { claimQuizCompletion, googleAds, googleAdsConversionForHref, membership, membershipCopy, parseQuizMessage, pixelEventForHref, quizCompletionEvents, scrollRatio, shouldShowSlideIn, slideInAllowedOn } from '../src/lib/membership';
+import { redirectKeepingQuery } from '../src/lib/seo';
 
 const origin = 'https://www.salamandra.ec';
 
@@ -17,9 +18,47 @@ test('checkout links fire InitiateCheckout', () => {
   expect(pixelEventForHref('https://go.hotmart.com/Y107660224H', origin)).toBe('InitiateCheckout');
 });
 
-test('quiz links fire Lead', () => {
-  expect(pixelEventForHref('/quiz', origin)).toBe('Lead');
-  expect(pixelEventForHref(`${origin}/quiz/`, origin)).toBe('Lead');
+test('links to the quiz no longer fire Lead; Lead fires when the quiz result is shown', () => {
+  expect(pixelEventForHref('/quiz', origin)).toBeNull();
+  expect(pixelEventForHref(`${origin}/quiz/`, origin)).toBeNull();
+  expect(quizCompletionEvents).toEqual({ pixel: 'Lead', googleAds: 'quizCompleted' });
+});
+
+test('Google Ads tag uses AW-667097083', () => {
+  expect(googleAds.trackingId).toBe('AW-667097083');
+});
+
+test('"Quiz completado" conversion: label MTScCMGSrrodEPuvjL4C, 1.0 USD', () => {
+  expect(googleAds.conversions.quizCompleted).toEqual({ send_to: 'AW-667097083/MTScCMGSrrodEPuvjL4C', value: 1.0, currency: 'USD' });
+});
+
+test('"Clic membresía" conversion: label USlGCMSSrrodEPuvjL4C, 9.99 USD', () => {
+  expect(googleAds.conversions.membershipClick).toEqual({ send_to: 'AW-667097083/USlGCMSSrrodEPuvjL4C', value: 9.99, currency: 'USD' });
+});
+
+test('only membership checkout links report "Clic membresía"', () => {
+  expect(googleAdsConversionForHref('https://go.hotmart.com/Y107660224H', origin)).toBe('membershipClick');
+  expect(googleAdsConversionForHref('/quiz', origin)).toBeNull();
+  expect(googleAdsConversionForHref('https://pay.hotmart.com/T104574792X?checkoutMode=10', origin)).toBeNull();
+  expect(googleAdsConversionForHref('https://wa.me/593987970263', origin)).toBeNull();
+});
+
+test('"Quiz completado" counts only once per finished quiz', () => {
+  const reported = new Set<string>();
+  expect(claimQuizCompletion('quiz-a', reported)).toBe(true);
+  expect(claimQuizCompletion('quiz-a', reported)).toBe(false);
+  expect(claimQuizCompletion('quiz-b', reported)).toBe(true);
+});
+
+test('only well-formed quiz messages are accepted', () => {
+  expect(parseQuizMessage({ source: 'salamandra-quiz', type: 'quiz-completed', id: 'x1' })).toEqual({ type: 'quiz-completed', id: 'x1' });
+  expect(parseQuizMessage({ source: 'salamandra-quiz', type: 'membership-checkout' })).toEqual({ type: 'membership-checkout' });
+  expect(parseQuizMessage({ source: 'other', type: 'quiz-completed', id: 'x1' })).toBeNull();
+  expect(parseQuizMessage({ source: 'salamandra-quiz', type: 'quiz-completed' })).toBeNull();
+});
+
+test('redirects keep the gclid in the URL', () => {
+  expect(redirectKeepingQuery('/en/colores-que-comunican', '?gclid=abc123', '')).toBe('/en/colores-que-comunican?gclid=abc123');
 });
 
 test('other links fire no Pixel event', () => {

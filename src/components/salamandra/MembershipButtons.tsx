@@ -13,7 +13,7 @@ export const MembershipCheckoutButton = ({ locale = "es", label, variant = "hero
   </Button>
 );
 
-/** Goes to the free quiz; the global Pixel tracker records Lead. */
+/** Goes to the free quiz; Lead is recorded when the quiz shows its result. */
 export const QuizButton = ({ locale = "es", label, variant = "heroOutline", size = "xl", className }: Props) => (
   <Button variant={variant} size={size} className={className ?? "px-6 tracking-normal"} asChild>
     <Link to={membership.quizPath}>{label ?? membershipCopy[locale].quiz}<ArrowRight aria-hidden="true" /></Link>

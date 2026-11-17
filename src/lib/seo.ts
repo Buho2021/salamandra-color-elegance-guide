@@ -21,6 +21,8 @@ export const pageMetadata: Record<string, { title: string; description: string; 
  '/journal/upcycling-moda-que-dura-mas': { title: 'Upcycling: moda que dura más', description: 'Borrador: transformar, reparar y volver a usar prendas para dar una nueva historia a tu guardarropa.', image: 'ropa', article: true },
 };
 export function normalizedPath(path: string) { return path.replace(/\/+$/, '') || '/'; }
+/** Redirect target that keeps the visitor's query string (such as the Google Ads gclid) and hash. */
+export function redirectKeepingQuery(to: string, search: string, hash = '') { return `${to}${search}${hash}`; }
 /** Membership pages: the landing in both languages, the quiz, the capsule archive and all their sub-routes. */
 export function isMembershipPath(path: string) { return /^\/(?:(?:en\/)?colores-que-comunican|quiz|archivo)(?:\/|$)/.test(normalizedPath(path)); }
 export function showFloatingWhatsapp(path: string) { return !isMembershipPath(path); }

@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { redirectKeepingQuery } from "./lib/seo";
 import Index from "./pages/Index";
 import IndexEN from "./pages/IndexEN";
 import Salamandra from "./pages/Salamandra";
@@ -25,6 +26,12 @@ import MembershipSlideIn from "./components/salamandra/MembershipSlideIn";
 import PixelClickTracker from "./components/salamandra/PixelClickTracker";
 
 const queryClient = new QueryClient();
+
+/** Redirects while keeping the query string (e.g. the Google Ads gclid) and hash. */
+const RedirectKeepingQuery = ({ to }: { to: string }) => {
+  const { search, hash } = useLocation();
+  return <Navigate to={redirectKeepingQuery(to, search, hash)} replace />;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -50,7 +57,7 @@ const App = () => (
           <Route path="/contacto" element={<Contact />} />
           <Route path="/colores-que-comunican" element={<Index />} />
           <Route path="/en/colores-que-comunican" element={<IndexEN />} />
-          <Route path="/en" element={<Navigate to="/en/colores-que-comunican" replace />} />
+          <Route path="/en" element={<RedirectKeepingQuery to="/en/colores-que-comunican" />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/archivo" element={<CapsuleArchive />} />
           <Route path="/archivo/:capsuleId" element={<CapsuleArchive />} />

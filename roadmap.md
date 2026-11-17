@@ -45,3 +45,6 @@
 - [x] NiCe lotes 9 y 10: altacostura-1..8 en Alta Costura (altacostura-4 portada; quitar vestido-floral y vestido-mexicano), altacostura-taller-1..2 en "Del taller a la pasarela", altacostura-infantil-1..4 en "Alta Costura Infantil", drag-1..2 en DRAGs; CTA "Agenda tu diseño a medida"; lotes 9 y 10 integrados y verificados
 
 - [x] Membresía como producto principal: botón "Membresía" en menú (escritorio y móvil), barra superior cerrable, hero de membresía en inicio + "Qué recibes cada mes", MembershipCTA contextual (asesoría, moda consciente, NiCe/Alta Costura, eventos, final de artículos del Journal), bloque CTA sobre el pie, slide-in del quiz al 60% (una vez por sesión, excepto membresía/quiz), Pixel InitiateCheckout/Lead
+
+- [x] Google Ads (AW-667097083) en todo el sitio: conversiones "Quiz completado" (al ver el resultado, 1 USD) y "Clic membresía" (checkout Hotmart, 9.99 USD), gclid conservado, sin aviso de cookies (no se mide en UE/UK/CH/Canadá); Lead de Facebook movido al resultado del quiz
+- [ ] Política de privacidad que mencione Google Ads y Facebook (espera el texto o aprobación del propietario)

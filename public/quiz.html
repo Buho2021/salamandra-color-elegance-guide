@@ -304,6 +304,11 @@
     if(nextBtn) nextBtn.onclick = function(){ go(1); };
   }
 
+  /* Tells the host page (ad tracking) that the quiz finished or its checkout button was used. */
+  function notifyParent(msg){
+    try{ if(window.parent && window.parent!==window){ msg.source='salamandra-quiz'; window.parent.postMessage(msg, '*'); } }catch(e){}
+  }
+
   function renderResult(){
     var seasonKey = computeSeason();
     var season = SEASONS[seasonKey];
@@ -377,9 +382,12 @@
     '<div class="foot">Prototipo del quiz descrito en el plan de negocio de <strong>Colores que Comunican</strong>. La lógica de color usada aquí es una simplificación educativa del análisis de estación de color.</div>';
 
     stage.innerHTML = html;
+    if(!state.completionId){ state.completionId = Date.now().toString(36)+Math.random().toString(36).slice(2); }
+    notifyParent({ type:'quiz-completed', id: state.completionId });
 
     document.getElementById('restart').onclick = function(){ state = {i:0, answers:{}}; render(); };
     document.getElementById('subscribe').onclick = function(){
+      notifyParent({ type:'membership-checkout' });
       window.open('https://go.hotmart.com/Y107660224H', '_blank', 'noopener');
     };
     document.getElementById('copy').onclick = function(){
