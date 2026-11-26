@@ -48,4 +48,4 @@
 
 - [x] Google Ads (AW-667097083) en todo el sitio: conversiones "Quiz completado" (al ver el resultado, 1 USD) y "Clic membresía" (checkout Hotmart, 9.99 USD), gclid conservado, sin aviso de cookies (no se mide en UE/UK/CH/Canadá); Lead de Facebook movido al resultado del quiz
 - [ ] Política de privacidad que mencione Google Ads y Facebook (espera el texto o aprobación del propietario)
-- [ ] Pasar el código a GitHub (espera la elección: que Lovable cree un repo nuevo con sincronización, o subirlo a un repo existente del propietario)
+- [x] Pasar el código a GitHub: Git sync conectado por el propietario; Lovable creó un repositorio privado nuevo y el código queda sincronizado (429 archivos). El contenido del repo se comprueba en la web de GitHub.
